@@ -16,6 +16,10 @@ Small programs for a series of posts, one folder for each.
   differently from the real thing, and a link that is cut off
 - [requests](requests/): a claim that nobody approves, a command that is
   delivered twice, and an undo that doesn't
+- [events](events/): listeners that stay behind, two fields that never stop
+  updating each other, and a total that depends on the order
+- [trees](trees/): a folder inside itself, a rule that loses its brackets, and
+  deleting while paging
 
 ## Requirements
 
@@ -30,6 +34,8 @@ Docker.
     ./only-one/run.sh
     ./boundaries/run.sh
     ./requests/run.sh
+    ./events/run.sh
+    ./trees/run.sh
 
 `creating` downloads Lombok from Maven Central.
 
@@ -150,6 +156,45 @@ Docker.
     saved a reference: after undo [circle, square]
     saved a copy:      after undo [circle]
     undo -> ab, redo -> abc, undo and type X, redo -> abX
+
+`events`:
+
+    == open the same page three times, then one event arrives
+    never unsubscribes:    3 refreshes
+    unsubscribes on close: 1 refreshes
+    == listeners left after removing one
+    remove(page::refresh):     1
+    what subscribe() returned: 0
+    == a listener that removes itself
+    ArrayList: ConcurrentModificationException
+    CopyOnWriteArrayList: works, 2 left
+    == two fields that update each other
+    always tell the other one: StackOverflowError
+    only if it has changed:    5 dollars, 500 cents
+    == the country changes to DE: 100 + 19
+    listeners, tax first:   119
+    listeners, total first: 105
+    mediator:               119
+
+`trees`:
+
+    == composite
+    size of everything: 320
+    folder moved into its own subfolder: StackOverflowError
+    checked when adding:                 IllegalArgumentException: old is inside docs
+    == one rule, two uses: (CA or US) and total > 100
+    an order from CA over 50: false
+    SQL: ((country = ? OR country = ?) AND total > ?) [CA, US, 100]
+    without brackets: country = ? OR country = ? AND total > ?
+    which finds the same order: true
+    == iterator: 1000 rows, 100 per page
+    requests to find row 42: 1
+    delete everything, by offset:  500 rows left
+    delete everything, by last id: 0 rows left
+    == flyweight
+    styles for 100000 letters: 100000 objects, shared 4
+    color of another letter after changing one: red
+    127 == 127: true, 128 == 128: false, equals: true
 
 ## Clean up
 
