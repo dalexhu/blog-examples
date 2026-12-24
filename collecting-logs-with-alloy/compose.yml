@@ -1,0 +1,32 @@
+name: zlab-mon-logs
+
+services:
+  loki:
+    image: grafana/loki:3.7.8        # its built-in configuration is enough for a demo
+
+  alloy:
+    image: grafana/alloy:v1.19.2
+    command: [run, /etc/alloy/config.alloy, --storage.path=/var/lib/alloy, "--server.http.listen-addr=0.0.0.0:12345"]
+    volumes:
+      - ./config.alloy:/etc/alloy/config.alloy:ro
+      - logs:/logs:ro
+
+  # Plays the application and the storage device.
+  device:
+    image: alpine:3.21
+    volumes:
+      - ./make-logs.sh:/make-logs.sh:ro
+      - logs:/logs
+    command: [sleep, infinity]
+    networks:
+      default:
+        ipv4_address: 192.0.2.20
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 192.0.2.0/24       # documentation range, only used inside Docker
+
+volumes:
+  logs:

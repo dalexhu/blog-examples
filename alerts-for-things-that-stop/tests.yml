@@ -1,0 +1,51 @@
+# promtool starts at Unix time 0, so a value here is a timestamp in seconds.
+# "0x120" = the value 0 for 121 samples, "_x60" = no sample for 60 steps.
+rule_files: [rules.yml]
+evaluation_interval: 5m
+
+tests:
+  - name: the job runs, the backup fails for more than 26 hours
+    interval: 5m
+    input_series:
+      - {series: 'backup_last_success_timestamp_seconds{name="db"}', values: '0x400'}
+      - {series: 'backup_last_success_timestamp_seconds{name="files"}', values: '0+300x400'}
+      - {series: 'backup_last_success_timestamp_seconds{name="wiki"}', values: '0+300x400'}
+    alert_rule_test:
+      - {eval_time: 26h, alertname: BackupStale, exp_alerts: []}
+      - {eval_time: 27h, alertname: BackupStale, exp_alerts: [{exp_labels: {name: db}}]}
+      - {eval_time: 27h, alertname: BackupMissing, exp_alerts: []}
+
+  - name: db stops reporting after 10 hours, wiki never reported
+    interval: 5m
+    input_series:
+      - {series: 'backup_last_success_timestamp_seconds{name="db"}', values: '0+300x120 _x400'}
+      - {series: 'backup_last_success_timestamp_seconds{name="files"}', values: '0+300x520'}
+    alert_rule_test:
+      - {eval_time: 40h, alertname: BackupStale, exp_alerts: []}          # silent, 30 hours later
+      - {eval_time: 40h, alertname: AllBackupsMissing, exp_alerts: []}    # files still reports
+      - {eval_time: 40h, alertname: BackupMetricStopped, exp_alerts: [{exp_labels: {name: db}}]}
+      - eval_time: 40h
+        alertname: BackupMissing
+        exp_alerts: [{exp_labels: {name: db}}, {exp_labels: {name: wiki}}]
+
+  - name: an alert that is firing clears itself when its metric disappears
+    interval: 5m
+    input_series:
+      - {series: 'backup_last_success_timestamp_seconds{name="db"}', values: '0x340 _x100'}
+    alert_rule_test:
+      - {eval_time: 28h, alertname: BackupStale, exp_alerts: [{exp_labels: {name: db}}]}
+      - {eval_time: 29h, alertname: BackupStale, exp_alerts: []}          # "resolved", still broken
+
+  - name: a job retired on purpose leaves the history rule after 14 days
+    interval: 1h
+    input_series:
+      - {series: 'backup_last_success_timestamp_seconds{name="old"}', values: '0+3600x24 _x400'}
+    alert_rule_test:
+      - {eval_time: 10d, alertname: BackupMetricStopped, exp_alerts: [{exp_labels: {name: old}}]}
+      - {eval_time: 16d, alertname: BackupMetricStopped, exp_alerts: []}
+
+  - name: the heartbeat always fires
+    interval: 5m
+    input_series: []
+    alert_rule_test:
+      - {eval_time: 0m, alertname: Watchdog, exp_alerts: [{}]}

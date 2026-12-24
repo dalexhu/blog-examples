@@ -1,0 +1,96 @@
+loki.write "loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+  external_labels = { env = "demo" }
+}
+
+// 1. Application log files
+local.file_match "app" {
+  path_targets = [{ "__path__" = "/logs/app.log", "job" = "app", "host" = "web-1" }]
+  sync_period  = "2s"
+}
+
+loki.source.file "app" {
+  targets    = local.file_match.app.targets
+  forward_to = [loki.process.app.receiver]
+}
+
+loki.process "app" {
+  forward_to = [loki.write.loki.receiver]
+
+  // A new entry starts with a date. Everything else belongs to the line before it.
+  stage.multiline {
+    firstline     = "^\\d{4}-\\d{2}-\\d{2} "
+    max_wait_time = "3s"
+  }
+
+  stage.drop {
+    expression          = "GET /healthz"
+    drop_counter_reason = "health_check"
+  }
+
+  // The text matched by the group is replaced; the rest of the line stays.
+  stage.replace {
+    expression = "(?i)(?:password|token|secret|authorization)[\"']?\\s*[:=]\\s*[\"']?(?:Bearer\\s+)?([^\\s\"'&,]+)"
+    replace    = "<redacted>"
+  }
+
+  stage.regex {
+    expression = "^(?P<ts>\\S+ \\S+) (?P<level>[A-Z]+) \\[(?P<request_id>[^\\]]*)\\]"
+  }
+  stage.timestamp {
+    source   = "ts"
+    format   = "2006-01-02 15:04:05"
+    location = "UTC"
+  }
+  stage.labels {
+    values = { level = "" }                    // a handful of values: a label
+  }
+  stage.structured_metadata {
+    values = { request_id = "" }               // one value per request: not a label
+  }
+
+  // Loki refuses lines older than a week by default. Drop them here, and count them.
+  stage.drop {
+    older_than          = "167h"
+    drop_counter_reason = "too_old"
+  }
+}
+
+// 2. Devices that can only send syslog
+loki.source.syslog "devices" {
+  listener {
+    address       = "0.0.0.0:1514"
+    protocol      = "tcp"
+    syslog_format = "rfc3164"
+    idle_timeout  = "10s"
+    labels        = { job = "syslog" }
+  }
+  relabel_rules = loki.relabel.devices.rules
+  forward_to    = [loki.write.loki.receiver]
+}
+
+// The host name inside the message is often "localhost", so name devices by address.
+loki.relabel "devices" {
+  forward_to = []
+  rule {
+    source_labels = ["__syslog_connection_ip_address"]
+    target_label  = "host"
+    replacement   = "unknown-$1"
+  }
+  rule {
+    source_labels = ["__syslog_connection_ip_address"]
+    regex         = "192\\.0\\.2\\.20"
+    target_label  = "host"
+    replacement   = "nas-1"
+  }
+  rule {
+    source_labels = ["__syslog_message_app_name"]
+    target_label  = "app"
+  }
+  rule {
+    source_labels = ["__syslog_message_severity"]
+    target_label  = "level"
+  }
+}

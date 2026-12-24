@@ -1,0 +1,41 @@
+groups:
+  # The list of jobs that must exist. One rule per job; add a line when you add a job.
+  - name: expected
+    rules:
+      - {record: "expected:backup", expr: vector(1), labels: {name: db}}
+      - {record: "expected:backup", expr: vector(1), labels: {name: files}}
+      - {record: "expected:backup", expr: vector(1), labels: {name: wiki}}
+
+  - name: backups
+    rules:
+      # 1. The obvious rule. Silent when the metric is gone.
+      - alert: BackupStale
+        expr: time() - backup_last_success_timestamp_seconds > 26 * 3600
+        for: 30m
+
+      # 2. Fires only when every backup metric is gone.
+      - alert: AllBackupsMissing
+        expr: absent(backup_last_success_timestamp_seconds)
+        for: 30m
+
+      # 3. Seen in the last 14 days, silent for the last 2 hours.
+      - alert: BackupMetricStopped
+        expr: |
+          max by (name) (max_over_time(backup_last_success_timestamp_seconds[14d]))
+            unless on (name)
+          max by (name) (max_over_time(backup_last_success_timestamp_seconds[2h]))
+        for: 30m
+
+      # 4. On the list, but not reporting. Also finds jobs that never reported at all.
+      - alert: BackupMissing
+        expr: |
+          expected:backup
+            unless on (name)
+          max by (name) (max_over_time(backup_last_success_timestamp_seconds[2h]))
+        for: 30m
+
+  # Always firing. Something outside must complain when it stops arriving.
+  - name: heartbeat
+    rules:
+      - alert: Watchdog
+        expr: vector(1)

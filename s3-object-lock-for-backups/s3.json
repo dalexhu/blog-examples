@@ -1,0 +1,27 @@
+{
+  "identities": [
+    {
+      "name": "admin",
+      "credentials": [{ "accessKey": "demo-admin", "secretKey": "demo-admin-not-a-real-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    },
+    {
+      "name": "writer",
+      "credentials": [{ "accessKey": "demo-writer", "secretKey": "demo-writer-not-a-real-secret" }],
+      "actions": [],
+      "policyNames": ["backup-writer"]
+    }
+  ],
+  "policies": [
+    {
+      "name": "backup-writer",
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [
+          { "Effect": "Allow", "Action": ["s3:PutObject", "s3:PutObjectRetention"], "Resource": "arn:aws:s3:::zlab-worm/*" },
+          { "Effect": "Allow", "Action": ["s3:ListBucket"], "Resource": "arn:aws:s3:::zlab-worm" }
+        ]
+      }
+    }
+  ]
+}

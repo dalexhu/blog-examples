@@ -11,6 +11,11 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [encrypting-backups-with-age](encrypting-backups-with-age/) | [Encrypting Backups with age](https://alexhu.dev/posts/encrypting-backups-with-age/) |
 | [sonicwall-tz-in-grafana](sonicwall-tz-in-grafana/) | [Putting a SonicWall TZ Firewall into Grafana](https://alexhu.dev/posts/sonicwall-tz-in-grafana/) |
 | [sql-review-with-archery](sql-review-with-archery/) | [SQL Review with Archery](https://alexhu.dev/posts/sql-review-with-archery/) |
+| [alerts-for-things-that-stop](alerts-for-things-that-stop/) | [Things That Stop Don't Raise an Alert](https://alexhu.dev/posts/alerts-for-things-that-stop/) |
+| [collecting-logs-with-alloy](collecting-logs-with-alloy/) | [Collecting Logs with Alloy](https://alexhu.dev/posts/collecting-logs-with-alloy/) |
+| [esxi-or-proxmox](esxi-or-proxmox/) | [ESXi or Proxmox for a Small Server Room](https://alexhu.dev/posts/esxi-or-proxmox/) |
+| [proxmox-backup-server-or-veeam](proxmox-backup-server-or-veeam/) | [Backing Up VMs: Proxmox Backup Server or Veeam](https://alexhu.dev/posts/proxmox-backup-server-or-veeam/) |
+| [s3-object-lock-for-backups](s3-object-lock-for-backups/) | [Off-site Backups Nobody Can Delete](https://alexhu.dev/posts/s3-object-lock-for-backups/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
