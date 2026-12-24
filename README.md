@@ -47,6 +47,9 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [async-context](async-context/) | [With InheritableThreadLocal, the Background Task Got the Wrong User](https://alexhu.dev/posts/async-context/) |
 | [logrotate-lost-lines](logrotate-lost-lines/) | [Where Do the Lines Go When Logs Are Rotated?](https://alexhu.dev/posts/logrotate-lost-lines/) |
 | [letsencrypt-renewal](letsencrypt-renewal/) | [Let's Encrypt: Getting a Certificate Is Easy, Renewing Is the Hard Part](https://alexhu.dev/posts/letsencrypt-renewal/) |
+| [jar-conflict](jar-conflict/) | [The Class Is There, but Its Method Isn't](https://alexhu.dev/posts/jar-conflict/) |
+| [pdf-missing-characters](pdf-missing-characters/) | [The PDF Was Exported, but Some Characters Are Gone](https://alexhu.dev/posts/pdf-missing-characters/) |
+| [design-patterns](design-patterns/) | [What Is Left of the Design Patterns Today](https://alexhu.dev/posts/design-patterns-today/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

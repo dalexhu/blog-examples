@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>
+  <fontFamily name="Chinese">
+    <normal>DroidSansFallback.ttf</normal>
+    <pdfEncoding>Identity-H</pdfEncoding>
+    <pdfEmbedded>true</pdfEmbedded>
+  </fontFamily>
+  <fontFamily name="Latin">
+    <normal>DejaVuSans.ttf</normal>
+    <pdfEncoding>Identity-H</pdfEncoding>
+    <pdfEmbedded>true</pdfEmbedded>
+  </fontFamily>
+  <!-- Each character comes from the first family that has it. -->
+  <fontSet name="Report">
+    <family familyName="Latin" primary="true"/>
+    <family familyName="Chinese"/>
+  </fontSet>
+</fontFamilies>
