@@ -1,0 +1,6 @@
+{
+  "name": "vite-build-version",
+  "private": true,
+  "type": "module",
+  "devDependencies": { "vite": "8.2.4" }
+}
