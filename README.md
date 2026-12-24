@@ -50,6 +50,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [jar-conflict](jar-conflict/) | [The Class Is There, but Its Method Isn't](https://alexhu.dev/posts/jar-conflict/) |
 | [pdf-missing-characters](pdf-missing-characters/) | [The PDF Was Exported, but Some Characters Are Gone](https://alexhu.dev/posts/pdf-missing-characters/) |
 | [design-patterns](design-patterns/) | [What Is Left of the Design Patterns Today](https://alexhu.dev/posts/design-patterns-today/) |
+| [design-patterns/branches](design-patterns/branches/) | [More and More Branches: Strategy, State or Template Method](https://alexhu.dev/posts/design-patterns-branches/) |
+| [design-patterns/layers](design-patterns/layers/) | [Adding a Layer Without Touching the Code: Decorator and Proxy](https://alexhu.dev/posts/design-patterns-layers/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
