@@ -40,6 +40,9 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [qcow2-overlay-disks](qcow2-overlay-disks/) | [One System Image, Several Virtual Machines: Working with qcow2](https://alexhu.dev/posts/qcow2-overlay-disks/) |
 | [debounce-outlives-component](debounce-outlives-component/) | [The Component Is Gone, but Its Debounce Timer Isn't](https://alexhu.dev/posts/debounce-outlives-component/) |
 | [date-only-strings](date-only-strings/) | [Picked the 15th, Got the 14th: The Time Zone Trap in Date Strings](https://alexhu.dev/posts/date-only-strings/) |
+| [connector-j-charset](connector-j-charset/) | [After Upgrading the MySQL Driver, Some Characters Would No Longer Save](https://alexhu.dev/posts/connector-j-charset/) |
+| [sysbench-tls-default](sysbench-tls-default/) | [SSL Is Off, but sysbench Insists on It](https://alexhu.dev/posts/sysbench-tls-default/) |
+| [transactional-self-call](transactional-self-call/) | [@Transactional Was There, and Half the Data Was Saved Anyway](https://alexhu.dev/posts/transactional-self-call/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
