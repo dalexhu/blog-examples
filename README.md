@@ -35,6 +35,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [one-codebase-many-customers](one-codebase-many-customers/) | [One Codebase, Many Customers: Give Each Kind of Difference Its Place](https://alexhu.dev/posts/one-codebase-many-customers/) |
 | [ai-ops-guardrails](ai-ops-guardrails/) | [Before AI Touches Your Servers, Draw the Lines](https://alexhu.dev/posts/guardrails-for-ai-ops/) |
 | [cdc-reconcile](cdc-reconcile/) | [CDC Has Caught Up. Is the Data the Same?](https://alexhu.dev/posts/cdc-reconcile-and-resume/) |
+| [nginx-stale-container-ip](nginx-stale-container-ip/) | [A Container Was Recreated, and nginx Sent the Requests to Somebody Else](https://alexhu.dev/posts/nginx-stale-container-ip/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
