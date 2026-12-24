@@ -1,0 +1,65 @@
+# A throwaway Archery, for trying the workflow. Every password here is fake and every byte of data is made up.
+# Do not deploy this: it has weak passwords, DEBUG-grade settings and no TLS.
+name: zlab-archery
+
+services:
+  redis:
+    image: redis:7.4.10-bookworm
+    container_name: zlab-archery-redis
+    command: ["redis-server", "--requirepass", "fake-redis"]
+
+  # One MySQL plays three parts to keep the example small: Archery's own metadata, goInception's
+  # backup store, and the "shop" database people want to change. Keep them apart in real life.
+  mysql:
+    image: mysql:5.7.44
+    platform: linux/amd64
+    container_name: zlab-archery-mysql
+    command:
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --character-set-server=utf8mb4
+      - --log-output=TABLE
+      - --general-log=1        # only so that the example can show what the database sees
+    environment:
+      MYSQL_ROOT_PASSWORD: fake-root
+      MYSQL_DATABASE: archery
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h127.0.0.1 -uroot -pfake-root -e 'select 1 from shop.customer limit 1' >/dev/null 2>&1"]
+      interval: 3s
+      retries: 40
+
+  goinception:
+    image: hanchuanchuan/goinception:v1.3.0
+    platform: linux/amd64
+    container_name: zlab-archery-goinception
+    volumes:
+      - ./goinception.toml:/etc/config.toml:ro
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  archery:
+    image: hhyo/archery:v1.14.0
+    platform: linux/amd64
+    container_name: zlab-archery-web
+    depends_on:
+      mysql: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:9123:9123"
+    environment:
+      NGINX_PORT: "9123"
+      DEBUG: "false"
+      SECRET_KEY: fake-secret-key-for-a-local-example-only-0123456789
+      DATABASE_URL: mysql://root:fake-root@mysql:3306/archery
+      CACHE_URL: redis://redis:6379/0?PASSWORD=fake-redis
+      CSRF_TRUSTED_ORIGINS: http://127.0.0.1:9123
+    volumes:
+      - ./setup.py:/example/setup.py:ro
+      - ./demo.py:/example/demo.py:ro
+    entrypoint: ["bash", "/opt/archery/src/docker/startup.sh"]
+
+networks:
+  default:
+    name: zlab-archery-net

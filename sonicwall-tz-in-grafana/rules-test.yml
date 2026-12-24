@@ -1,0 +1,26 @@
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  # Healthy: a rekey gives the tunnel a new index after 30 minutes, and the CPU has a short peak.
+  - interval: 1m
+    input_series:
+      - {series: 'up{job="firewall",instance="fw"}', values: '1x60'}
+      - {series: 'sonicSAStatEncryptByteCount{instance="fw",src="192.0.2.0",dst="198.51.100.0",saIndex="7"}', values: '0+10x30 stale'}
+      - {series: 'sonicSAStatEncryptByteCount{instance="fw",src="192.0.2.0",dst="198.51.100.0",saIndex="8"}', values: '_x30 0+10x30'}
+      - {series: 'sonicCurrentCPUUtil{instance="fw"}', values: '10x20 100x3 10x37'}
+    promql_expr_test:
+      - {expr: 'count(ALERTS) or vector(0)', eval_time: 33m, exp_samples: [{labels: '{}', value: 0}]}
+      - {expr: 'count(ALERTS) or vector(0)', eval_time: 55m, exp_samples: [{labels: '{}', value: 0}]}
+  # Only another tunnel is left.
+  - interval: 1m
+    input_series:
+      - {series: 'up{job="firewall",instance="fw"}', values: '1x60'}
+      - {series: 'sonicSAStatEncryptByteCount{instance="fw",src="192.0.2.0",dst="203.0.113.0",saIndex="9"}', values: '0+10x60'}
+    promql_expr_test:
+      - {expr: 'count by (alertname) (ALERTS{alertstate="firing"})', eval_time: 10m, exp_samples: [{labels: '{alertname="FirewallVpnTunnelDown"}', value: 1}]}
+  # The firewall is silent: one alert, not a second one about the tunnel.
+  - interval: 1m
+    input_series:
+      - {series: 'up{job="firewall",instance="fw"}', values: '0x60'}
+    promql_expr_test:
+      - {expr: 'count by (alertname) (ALERTS{alertstate="firing"})', eval_time: 10m, exp_samples: [{labels: '{alertname="FirewallNotAnswering"}', value: 1}]}

@@ -1,0 +1,20 @@
+groups:
+  - name: firewall
+    rules:
+      # The SA is replaced on every rekey, so ask whether any SA joins these two networks.
+      - alert: FirewallVpnTunnelDown
+        expr: |
+          up{job="firewall"} == 1
+            unless on (instance) sonicSAStatEncryptByteCount{src="192.0.2.0", dst="198.51.100.0"}
+        for: 5m
+      - alert: FirewallConnectionsHigh
+        expr: sonicCurrentConnCacheEntries / sonicMaxConnCacheEntries > 0.7
+        for: 5m
+      - alert: FirewallCpuHigh
+        expr: avg_over_time(sonicCurrentCPUUtil[15m]) > 80
+        for: 5m
+      - alert: FirewallRestarted
+        expr: sysUpTime{job="firewall"} / 100 < 1800
+      - alert: FirewallNotAnswering
+        expr: up{job="firewall"} == 0
+        for: 5m

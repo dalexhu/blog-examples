@@ -1,0 +1,17 @@
+# Blog examples
+
+Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folder has a `run.sh` that starts throwaway Docker containers with made-up data, shows the point of the post, and removes everything again.
+
+| Example | Post |
+|---|---|
+| [mysql-delayed-replica](mysql-delayed-replica/) | [Getting a Dropped Table Back from a Delayed Replica](https://alexhu.dev/posts/mysql-delayed-replica/) |
+| [mysql-gr-rolling-upgrade](mysql-gr-rolling-upgrade/) | [Rolling Upgrades of MySQL Group Replication](https://alexhu.dev/posts/mysql-gr-rolling-upgrade/) |
+| [mysql-gr-channel-cdc](mysql-gr-channel-cdc/) | [Feeding a MySQL 5.7 Database without GTIDs into Group Replication and CDC](https://alexhu.dev/posts/mysql-gr-channel-cdc/) |
+| [mailpit-for-dev-and-test](mailpit-for-dev-and-test/) | [Keep Test Environments from Emailing Real People](https://alexhu.dev/posts/mailpit-for-dev-and-test/) |
+| [encrypting-backups-with-age](encrypting-backups-with-age/) | [Encrypting Backups with age](https://alexhu.dev/posts/encrypting-backups-with-age/) |
+| [sonicwall-tz-in-grafana](sonicwall-tz-in-grafana/) | [Putting a SonicWall TZ Firewall into Grafana](https://alexhu.dev/posts/sonicwall-tz-in-grafana/) |
+| [sql-review-with-archery](sql-review-with-archery/) | [SQL Review with Archery](https://alexhu.dev/posts/sql-review-with-archery/) |
+
+You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
+
+These are demos. The passwords are fake and the settings are kept short, so don't deploy them as they are.

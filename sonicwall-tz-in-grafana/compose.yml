@@ -1,0 +1,24 @@
+name: zlab-fw
+
+services:
+  # Plays the firewall: answers SNMPv3 and sends syslog over UDP.
+  firewall:
+    build: ./firewall
+    init: true
+
+  snmp-exporter:
+    image: prom/snmp-exporter:v0.30.1
+    command: [--config.file=/etc/snmp_exporter/module.yml, --config.file=/etc/snmp_exporter/auth.yml]
+    volumes:
+      - ./snmp-module.yml:/etc/snmp_exporter/module.yml:ro
+      - ./snmp-auth.yml:/etc/snmp_exporter/auth.yml:ro
+
+  loki:
+    image: grafana/loki:3.7.8          # its built-in configuration is enough for a demo
+
+  alloy:
+    image: grafana/alloy:v1.19.2
+    # syslog_format = "raw" is experimental in this version
+    command: [run, /etc/alloy/config.alloy, --stability.level=experimental, --storage.path=/tmp/alloy, "--server.http.listen-addr=0.0.0.0:12345"]
+    volumes:
+      - ./config.alloy:/etc/alloy/config.alloy:ro

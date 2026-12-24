@@ -1,0 +1,47 @@
+# The "app" side only has the internal network, so it cannot reach any outside
+# mail server, even if somebody configures one by mistake.
+name: zlab-mail
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    container_name: zlab-mail-mailpit
+    environment:
+      MP_DATABASE: /data/mailpit.db      # without this, mail is lost with the container
+      MP_MAX_MESSAGES: "5000"            # the default is 500
+      MP_UI_AUTH: "tester:not-a-secret"  # protects the web page and the API, not SMTP
+      MP_DISABLE_VERSION_CHECK: "true"
+    volumes:
+      - data:/data
+    networks: [inside, web]
+    ports:
+      - "127.0.0.1:${MAILPIT_WEB_PORT:-18025}:8025"
+
+  test:
+    image: python:3.13-slim
+    container_name: zlab-mail-test
+    depends_on:
+      mailpit:
+        condition: service_healthy
+    environment:
+      PYTHONUNBUFFERED: "1"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAILPIT_API: http://mailpit:8025/api/v1
+      MAILPIT_USER: tester
+      MAILPIT_PASSWORD: not-a-secret
+    volumes:
+      - ./test_mail.py:/test_mail.py:ro
+    networks: [inside]
+    command: ["python", "/test_mail.py"]
+
+networks:
+  inside:
+    name: zlab-mail-inside
+    internal: true
+  web:
+    name: zlab-mail-web
+
+volumes:
+  data:
+    name: zlab-mail-data

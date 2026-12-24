@@ -1,0 +1,29 @@
+host = "0.0.0.0"
+port = 4000
+
+[inc]
+# where the rollback statements are kept
+backup_host = "mysql"
+backup_port = 3306
+backup_user = "goinception_backup"
+backup_password = "fake-backup"
+
+lang = "en-US"
+support_charset = "utf8,utf8mb4"
+
+enable_drop_table = false      # refuse DROP TABLE and TRUNCATE
+enable_drop_database = false
+check_dml_where = true         # UPDATE and DELETE need a WHERE
+check_primary_key = true
+check_table_comment = true
+check_column_comment = true
+max_update_rows = 5000
+
+[inc_level]
+er_no_where_condition = 2      # an error, not just a warning
+er_table_must_have_pk = 2
+er_table_must_have_comment = 2
+er_column_have_no_comment = 2
+
+[log]
+level = "fatal"                # at "error", it can write connection passwords to its log

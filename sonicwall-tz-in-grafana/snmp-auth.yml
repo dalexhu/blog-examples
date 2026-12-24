@@ -1,0 +1,12 @@
+auths:
+  firewall_v3:
+    version: 3
+    security_level: authPriv
+    username: monitor
+    auth_protocol: SHA
+    password: fake-auth-pass
+    priv_protocol: AES
+    priv_password: fake-priv-pass
+  wrong_user: {version: 3, security_level: authPriv, username: Monitor, auth_protocol: SHA, password: fake-auth-pass, priv_protocol: AES, priv_password: fake-priv-pass}
+  wrong_auth: {version: 3, security_level: authPriv, username: monitor, auth_protocol: SHA, password: wrong-password, priv_protocol: AES, priv_password: fake-priv-pass}
+  wrong_priv: {version: 3, security_level: authPriv, username: monitor, auth_protocol: SHA, password: fake-auth-pass, priv_protocol: AES, priv_password: wrong-password}
