@@ -1,0 +1,7 @@
+package example.reports;
+
+class WeeklyMail {
+    boolean send(CustomerProfile customer) {
+        return "acme".equals(customer.code());
+    }
+}

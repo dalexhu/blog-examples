@@ -1,0 +1,7 @@
+# Everything that makes acme different, in one file you can review.
+app.customer:
+  name: Acme Works
+  features:
+    weekly-summary: true
+    photo-page: false
+  sections: [weather, crew, work]

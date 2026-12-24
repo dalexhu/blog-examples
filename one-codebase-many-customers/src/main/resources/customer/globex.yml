@@ -1,0 +1,6 @@
+app.customer:
+  name: Globex
+  features:
+    weekly-summary: false
+    photo-page: true
+  sections: [weather, work, safety]

@@ -1,0 +1,11 @@
+# The only thing a deployment says about the customer. No default: without it the program does not start.
+app.customer.code: ${CUSTOMER}
+
+spring:
+  config.import: classpath:customer/${CUSTOMER}.yml
+  datasource.url: ${DB_URL:jdbc:h2:mem:reports}
+  datasource.username: sa
+  # The database is not empty on the first start: it already says whose it is.
+  flyway: {baseline-on-migrate: true, baseline-version: 0}
+  main.banner-mode: "off"
+logging.level.root: error

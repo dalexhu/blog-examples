@@ -1,0 +1,2 @@
+Daily report for {name}
+Sections: {sections}
