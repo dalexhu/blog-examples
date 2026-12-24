@@ -1,0 +1,84 @@
+# Two copies of the same program, one on a local volume and one on NFS.
+# Every second it appends "<time> <pod name>" to a file on its volume.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: local}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources: {requests: {storage: 10Mi}}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: nfs}
+spec:
+  capacity: {storage: 10Mi}
+  accessModes: [ReadWriteOnce]        # on purpose: see what this does and does not prevent
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  # The k3s image has no mount.nfs helper, so the address is spelled out. A normal node
+  # with the NFS client installed only needs server and path.
+  mountOptions: [vers=4.2, addr=NFS_IP, clientaddr=0.0.0.0, hard]
+  nfs: {server: NFS_IP, path: /}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: nfs}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: ""
+  volumeName: nfs
+  resources: {requests: {storage: 10Mi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: on-local}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: on-local}}
+  template:
+    metadata: {labels: {app: on-local}}
+    spec:
+      terminationGracePeriodSeconds: 1
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions: [{key: kubernetes.io/hostname, operator: In, values: [w1, w2]}]
+      # The default is 300 seconds; shortened so the test does not take that long.
+      tolerations:
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+      containers:
+        - name: writer
+          image: busybox:1.37
+          command: [sh, -c, 'while :; do echo "$(date +%s) $HOSTNAME" >> /data/log; sleep 1; done']
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes: [{name: data, persistentVolumeClaim: {claimName: local}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: on-nfs}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: on-nfs}}
+  template:
+    metadata: {labels: {app: on-nfs}}
+    spec:
+      terminationGracePeriodSeconds: 1
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions: [{key: kubernetes.io/hostname, operator: In, values: [w1, w2]}]
+      tolerations:
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+      containers:
+        - name: writer
+          image: busybox:1.37
+          command: [sh, -c, 'while :; do echo "$(date +%s) $HOSTNAME" >> /data/log; sleep 1; done']
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes: [{name: data, persistentVolumeClaim: {claimName: nfs}}]

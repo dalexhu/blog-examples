@@ -16,6 +16,9 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [esxi-or-proxmox](esxi-or-proxmox/) | [ESXi or Proxmox for a Small Server Room](https://alexhu.dev/posts/esxi-or-proxmox/) |
 | [proxmox-backup-server-or-veeam](proxmox-backup-server-or-veeam/) | [Backing Up VMs: Proxmox Backup Server or Veeam](https://alexhu.dev/posts/proxmox-backup-server-or-veeam/) |
 | [s3-object-lock-for-backups](s3-object-lock-for-backups/) | [Off-site Backups Nobody Can Delete](https://alexhu.dev/posts/s3-object-lock-for-backups/) |
+| [gitea-or-gitlab](gitea-or-gitlab/) | [Self-Hosted Git for a Small Team: Gitea or GitLab](https://alexhu.dev/posts/gitea-or-gitlab/) |
+| [k3s-for-a-small-team](k3s-for-a-small-team/) | [k3s on a Few VMs: Start With Which Machine Will Fail](https://alexhu.dev/posts/k3s-for-a-small-team/) |
+| [k3s-storage-longhorn-or-nfs](k3s-storage-longhorn-or-nfs/) | [Storage in k3s: Longhorn, NFS or the Local Disk?](https://alexhu.dev/posts/k3s-storage-longhorn-or-nfs/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
