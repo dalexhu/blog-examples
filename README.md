@@ -54,6 +54,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [design-patterns/layers](design-patterns/layers/) | [Adding a Layer Without Touching the Code: Decorator and Proxy](https://alexhu.dev/posts/design-patterns-layers/) |
 | [late-search-results](late-search-results/) | [The First Search Came Back Last, and Its Results Stayed](https://alexhu.dev/posts/late-search-results/) |
 | [editing-a-copy](editing-a-copy/) | [You Pressed Cancel, and the List Changed Anyway](https://alexhu.dev/posts/editing-a-copy/) |
+| [design-patterns/creating](design-patterns/creating/) | [Creating Objects: Factory, Builder and Prototype](https://alexhu.dev/posts/design-patterns-creating/) |
+| [design-patterns/only-one](design-patterns/only-one/) | [Only One of It: Singleton, and What to Use Instead](https://alexhu.dev/posts/design-patterns-only-one/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

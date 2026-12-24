@@ -8,6 +8,10 @@ Small programs for a series of posts, one folder for each.
   same order, and two traps of Template Method
 - [layers](layers/): decorators in the right and the wrong order, and what a
   dynamic proxy doesn't see
+- [creating](creating/): a builder that shares its list, Lombok's lost default
+  value, and a factory that hands out one object to everybody
+- [only-one](only-one/): a singleton that turns into two, one that never recovers
+  from a failed start, and tests that depend on their order
 
 ## Requirements
 
@@ -18,6 +22,10 @@ Docker.
     ./today/run.sh
     ./branches/run.sh
     ./layers/run.sh
+    ./creating/run.sh
+    ./only-one/run.sh
+
+`creating` downloads Lombok from Maven Central.
 
 ## Expected output
 
@@ -61,7 +69,41 @@ Docker.
     exception, unwrapped:       IOException: disk error
     exception, not unwrapped:   UndeclaredThrowableException
 
+`creating`:
+
+    == builder
+    swapped arguments compile: Transfer[from=shop-9, to=customer-1, amount=10]
+    forgot to():               NullPointerException: to
+    list shared:               first mail goes to [ann, bob]
+    list copied:               first mail goes to [ann]
+    Lombok, retries = 3:       0
+    with @Builder.Default:     3
+    == factory
+    map of objects, 2nd export:   ann;bob;
+    map of suppliers, 2nd export: bob;
+    == prototype
+    original after editing the clone: Invoice, [logo, second notice]
+    == what the compiler said about Lombok
+    warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to
+
+`only-one`:
+
+    == how many are there?
+    first use by two threads, no lock: 2
+    holder class, two threads:         1
+    enum, loaded by two applications:  2
+    == the first start fails
+    database down:     ExceptionInInitializerError
+    database up again: NoClassDefFoundError
+    == a field in a shared object
+    one user sees the page of another user
+    == tests that depend on their order
+    price test first:  pass
+    price test second: FAIL, got 10 EUR
+    == pass it in instead
+    weekend on a fixed Saturday: true
+
 ## Clean up
 
-The container is removed when the script ends. The image
-`eclipse-temurin:21-jdk` stays.
+The containers are removed when the scripts end. The images
+`eclipse-temurin:21-jdk` and `maven:3.9-eclipse-temurin-21` stay.
