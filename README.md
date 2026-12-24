@@ -37,6 +37,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [cdc-reconcile](cdc-reconcile/) | [CDC Has Caught Up. Is the Data the Same?](https://alexhu.dev/posts/cdc-reconcile-and-resume/) |
 | [nginx-stale-container-ip](nginx-stale-container-ip/) | [A Container Was Recreated, and nginx Sent the Requests to Somebody Else](https://alexhu.dev/posts/nginx-stale-container-ip/) |
 | [vite-build-version](vite-build-version/) | [Give Every Frontend Build a Version, but Keep It out of the Code](https://alexhu.dev/posts/frontend-build-version/) |
+| [qcow2-overlay-disks](qcow2-overlay-disks/) | [One System Image, Several Virtual Machines: Working with qcow2](https://alexhu.dev/posts/qcow2-overlay-disks/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
