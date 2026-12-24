@@ -52,6 +52,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [design-patterns](design-patterns/) | [What Is Left of the Design Patterns Today](https://alexhu.dev/posts/design-patterns-today/) |
 | [design-patterns/branches](design-patterns/branches/) | [More and More Branches: Strategy, State or Template Method](https://alexhu.dev/posts/design-patterns-branches/) |
 | [design-patterns/layers](design-patterns/layers/) | [Adding a Layer Without Touching the Code: Decorator and Proxy](https://alexhu.dev/posts/design-patterns-layers/) |
+| [late-search-results](late-search-results/) | [The First Search Came Back Last, and Its Results Stayed](https://alexhu.dev/posts/late-search-results/) |
+| [editing-a-copy](editing-a-copy/) | [You Pressed Cancel, and the List Changed Anyway](https://alexhu.dev/posts/editing-a-copy/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
