@@ -1,0 +1,7 @@
+package example.shop.billing.service;
+
+import example.shop.org.service.UserService;
+
+class InvoiceName {
+    String name() { return new UserService().nameOf(7); }
+}

@@ -1,0 +1,1 @@
+<mapper namespace="example.shop.orders.mapper.OrderMapper"/>

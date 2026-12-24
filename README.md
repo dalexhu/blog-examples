@@ -31,6 +31,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [keepalived-and-nginx-entry](keepalived-and-nginx-entry/) | [keepalived and nginx: One Entry Node Dies, How Long Do Users Wait?](https://alexhu.dev/posts/keepalived-and-nginx-entry/) |
 | [seaweedfs-hot-standby-and-offsite](seaweedfs-hot-standby-and-offsite/) | [SeaweedFS Hot Standby and Off-site Copies: Sync Is Not Backup](https://alexhu.dev/posts/seaweedfs-hot-standby-and-offsite/) |
 | [seaweedfs-fuse-mount](seaweedfs-fuse-mount/) | [Mounting Object Storage as a Directory: What weed mount Can and Cannot Do](https://alexhu.dev/posts/seaweedfs-fuse-mount/) |
+| [modular-monolith-layers](modular-monolith-layers/) | [Layers in a Modular Monolith: A Dozen Modules, One Program](https://alexhu.dev/posts/modular-monolith-layers/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

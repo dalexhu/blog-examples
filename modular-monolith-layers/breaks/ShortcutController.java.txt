@@ -1,0 +1,7 @@
+package example.shop.orders.controller;
+
+import example.shop.orders.mapper.OrderMapper;
+
+class ShortcutController {
+    Object get() { return new OrderMapper().selectById(1); }
+}

@@ -1,0 +1,7 @@
+package example.shop.billing.service;
+
+import example.shop.shipping.service.ShippingService;
+
+class ShipFirst {
+    String ship() { return new ShippingService().ship(1); }
+}

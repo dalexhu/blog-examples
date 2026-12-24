@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>example.shop</groupId>
+  <artifactId>shop</artifactId>
+  <version>1</version>
+  <packaging>pom</packaging>
+
+  <!-- From the bottom up. A module may use the ones its pom lists, and nothing else. -->
+  <modules>
+    <module>foundation</module> <!-- knows no business -->
+    <module>org</module>        <!-- users: everybody needs them -->
+    <module>orders</module>     <!-- the core -->
+    <module>billing</module>    <!-- beside shipping, neither may use the other -->
+    <module>shipping</module>   <!-- beside billing -->
+    <module>app</module>        <!-- the entry point and the pages that read everything -->
+  </modules>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!-- Versions are written once, here. The modules name what they use without a version. -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>example.shop</groupId>
+        <artifactId>foundation</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>example.shop</groupId>
+        <artifactId>org</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>example.shop</groupId>
+        <artifactId>orders</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>example.shop</groupId>
+        <artifactId>billing</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>example.shop</groupId>
+        <artifactId>shipping</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-context</artifactId>
+        <version>6.2.1</version>
+      </dependency>
+      <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>5.11.4</version>
+      </dependency>
+      <dependency>
+        <groupId>com.tngtech.archunit</groupId>
+        <artifactId>archunit</artifactId>
+        <version>1.3.0</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.2</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
