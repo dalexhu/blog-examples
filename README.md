@@ -56,6 +56,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [editing-a-copy](editing-a-copy/) | [You Pressed Cancel, and the List Changed Anyway](https://alexhu.dev/posts/editing-a-copy/) |
 | [design-patterns/creating](design-patterns/creating/) | [Creating Objects: Factory, Builder and Prototype](https://alexhu.dev/posts/design-patterns-creating/) |
 | [design-patterns/only-one](design-patterns/only-one/) | [Only One of It: Singleton, and What to Use Instead](https://alexhu.dev/posts/design-patterns-only-one/) |
+| [design-patterns/boundaries](design-patterns/boundaries/) | [Keeping Other People’s Interfaces Out: Adapter, Facade and Bridge](https://alexhu.dev/posts/design-patterns-boundaries/) |
+| [design-patterns/requests](design-patterns/requests/) | [Pass It On, Queue It, Undo It: Chain, Command and Memento](https://alexhu.dev/posts/design-patterns-requests/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

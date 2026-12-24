@@ -12,6 +12,10 @@ Small programs for a series of posts, one folder for each.
   value, and a factory that hands out one object to everybody
 - [only-one](only-one/): a singleton that turns into two, one that never recovers
   from a failed start, and tests that depend on their order
+- [boundaries](boundaries/): a supplier's -999 in an average, a fake that behaves
+  differently from the real thing, and a link that is cut off
+- [requests](requests/): a claim that nobody approves, a command that is
+  delivered twice, and an undo that doesn't
 
 ## Requirements
 
@@ -24,6 +28,8 @@ Docker.
     ./layers/run.sh
     ./creating/run.sh
     ./only-one/run.sh
+    ./boundaries/run.sh
+    ./requests/run.sh
 
 `creating` downloads Lombok from Maven Central.
 
@@ -102,6 +108,48 @@ Docker.
     price test second: FAIL, got 10 EUR
     == pass it in instead
     weekend on a fixed Saturday: true
+
+`boundaries`:
+
+    == adapter
+    average of the raw values: -293.7
+    through the adapter:       15.0 C
+    vendor down, hidden:       no measurements
+    vendor down, reported:     WeatherUnavailable: station south, vendor status 17
+    contract, adapter: keeps the contract
+    contract, fake:    breaks it: [unknown station must fail]
+    == facade: the card is declined
+    steps done by the caller: 9 of 10 left
+    through the facade:       10 of 10 left
+    == bridge: one message, two channels
+    ignores the limit,  mail: Your appointment is tomorrow at nine. Cancel here: https://example.com/c/8431
+    ignores the limit,  sms: Your appointment is tomorrow at nine. Cancel here: https://e
+    asks for the limit, mail: Your appointment is tomorrow at nine. Cancel here: https://example.com/c/8431
+    asks for the limit, sms: Tomorrow 9:00. Cancel: https://example.com/c/8431
+
+`requests`:
+
+    == chain: who approves it?
+    999 -> team lead
+    1000 -> null
+    1001 -> manager
+    with an end:  IllegalStateException: nobody is responsible for 1000
+    == chain: the order of filters
+    login, then log: [ann 200]
+    log, then login: [ann 200, mallory 401]
+    a filter that drops the answer: null
+    == command: stored now, run later
+    reads the object: 130
+    holds the value:  100
+    == command: delivered twice
+    without an id: 100, with an id: 50
+    == undo a price rise of 10 %
+    take 10 % off again: 99
+    put the old one back: 100
+    == memento
+    saved a reference: after undo [circle, square]
+    saved a copy:      after undo [circle]
+    undo -> ab, redo -> abc, undo and type X, redo -> abX
 
 ## Clean up
 
