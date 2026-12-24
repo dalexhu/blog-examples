@@ -21,6 +21,16 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [k3s-storage-longhorn-or-nfs](k3s-storage-longhorn-or-nfs/) | [Storage in k3s: Longhorn, NFS or the Local Disk?](https://alexhu.dev/posts/k3s-storage-longhorn-or-nfs/) |
 | [dependency-inversion-and-cycles](dependency-inversion-and-cycles/) | [Breaking Circular Dependencies: Move Things First, Invert Second](https://alexhu.dev/posts/dependency-inversion-and-cycles/) |
 | [mysqldump-mysql-shell-or-xtrabackup](mysqldump-mysql-shell-or-xtrabackup/) | [mysqldump, MySQL Shell or XtraBackup](https://alexhu.dev/posts/mysqldump-mysql-shell-or-xtrabackup/) |
+| [api-credentials-two-ways](api-credentials-two-ways/) | [API Credentials for Programs: Two Ways to Build Them](https://alexhu.dev/posts/api-credentials-two-ways/) |
+| [spring-events-with-a-database-log](spring-events-with-a-database-log/) | [Spring Events That Don't Get Lost: Add a Database Table](https://alexhu.dev/posts/spring-events-with-a-database-log/) |
+| [scheduled-jobs-on-several-nodes](scheduled-jobs-on-several-nodes/) | [Scheduled Jobs Run Once per Node](https://alexhu.dev/posts/scheduled-jobs-on-several-nodes/) |
+| [lightweight-scheduling-with-quartz](lightweight-scheduling-with-quartz/) | [Lightweight Job Scheduling with Quartz](https://alexhu.dev/posts/lightweight-scheduling-with-quartz/) |
+| [jenkins-pipelines-in-git](jenkins-pipelines-in-git/) | [Jenkins Pipelines in Git: A Push Takes Effect at Once. Now What?](https://alexhu.dev/posts/jenkins-pipelines-in-git/) |
+| [nexus-for-maven-and-npm-builds](nexus-for-maven-and-npm-builds/) | [A Nexus Proxy for Maven and npm Builds: What It Speeds Up and What It Doesn't](https://alexhu.dev/posts/nexus-for-maven-and-npm-builds/) |
+| [container-registry-in-ci-cd](container-registry-in-ci-cd/) | [What a Container Registry Is Worth in CI/CD: Tags Move, Digests Don't](https://alexhu.dev/posts/container-registry-in-ci-cd/) |
+| [keepalived-and-nginx-entry](keepalived-and-nginx-entry/) | [keepalived and nginx: One Entry Node Dies, How Long Do Users Wait?](https://alexhu.dev/posts/keepalived-and-nginx-entry/) |
+| [seaweedfs-hot-standby-and-offsite](seaweedfs-hot-standby-and-offsite/) | [SeaweedFS Hot Standby and Off-site Copies: Sync Is Not Backup](https://alexhu.dev/posts/seaweedfs-hot-standby-and-offsite/) |
+| [seaweedfs-fuse-mount](seaweedfs-fuse-mount/) | [Mounting Object Storage as a Directory: What weed mount Can and Cannot Do](https://alexhu.dev/posts/seaweedfs-fuse-mount/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

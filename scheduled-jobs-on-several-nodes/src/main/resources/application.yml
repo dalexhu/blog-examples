@@ -1,0 +1,39 @@
+spring:
+  main:
+    banner-mode: "off"
+    keep-alive: true
+  datasource:
+    url: jdbc:postgresql://zlab-jobs-db:5432/postgres
+    username: postgres
+    password: not-a-secret
+    hikari:
+      maximum-pool-size: 5
+
+job:
+  cron: "0 0 3 * * ?"
+  late: 0s          # this node reaches the job this much later than the others
+  at-most: 60s
+  at-least: 0s
+  steps: 5          # reminders per run
+  step-time: 1s     # time per reminder
+
+logging:
+  level:
+    root: warn
+    example: info
+
+---
+spring:
+  config:
+    activate:
+      on-profile: quartz
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never      # Quartz's own script drops the tables first
+    properties:
+      org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+      org.quartz.jobStore.isClustered: true
+      org.quartz.jobStore.clusterCheckinInterval: 2000
+      org.quartz.jobStore.misfireThreshold: 1000
+      org.quartz.scheduler.instanceId: AUTO

@@ -1,0 +1,25 @@
+# Two independent SeaweedFS clusters and one filer.sync between them.
+# No authentication at all: this is a throw-away lab, never expose it.
+name: zlab-weed-sync
+
+x-weed: &weed
+  image: ${SFS_IMAGE:-chrislusf/seaweedfs:4.59}
+  stop_grace_period: 60s
+
+services:
+  a:            # the primary
+    <<: *weed
+    command: server -dir=/data -ip=a -filer -s3 -master.volumeSizeLimitMB=64 -volume.max=30
+    volumes: [data-a:/data]
+  b:            # the hot standby
+    <<: *weed
+    command: server -dir=/data -ip=b -filer -s3 -master.volumeSizeLimitMB=64 -volume.max=30
+    volumes: [data-b:/data]
+  sync:         # SYNC_ARGS: -isActivePassive for one way, empty for both ways
+    <<: *weed
+    command: filer.sync -a=a:8888 -a.path=/buckets -b=b:8888 -b.path=/buckets ${SYNC_ARGS:-}
+    restart: unless-stopped
+
+volumes:
+  data-a:
+  data-b:

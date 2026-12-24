@@ -1,0 +1,38 @@
+// The job name decides the target: deploy-dev, deploy-dev-try, deploy-prod.
+def target = env.JOB_BASE_NAME.split('-')[1]
+def branch = [dev: 'dev', prod: 'main'][target]
+
+pipeline {
+    agent { label 'worker' }
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        timeout(time: 5, unit: 'MINUTES')
+    }
+    // An empty schedule: react to a push notification only. Production ignores those too.
+    triggers { pollSCM(scmpoll_spec: '', ignorePostCommitHooks: target == 'prod') }
+    parameters { string(name: 'TAG', defaultValue: 'tag-1', description: 'What to deploy') }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                dir('app') { git url: 'git://zlab-jenkins-worker/app.git', branch: branch }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                lock("deploy-${target}") {
+                    withCredentials([string(credentialsId: 'demo-deploy-token', variable: 'TOKEN')]) {
+                        sh '''
+                            set +x
+                            echo "RESULT pipeline=v1 tag=$TAG app=$(cat app/version.txt) on=$NODE_NAME"
+                            echo "RESULT token as it is:  $TOKEN"
+                            echo "RESULT token reversed:  $(echo "$TOKEN" | rev)"
+                            sleep 3
+                        '''
+                    }
+                }
+            }
+        }
+    }
+}

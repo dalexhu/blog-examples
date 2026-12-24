@@ -1,0 +1,24 @@
+name: zlab-cred
+
+services:
+  api:
+    build: ./api
+    container_name: zlab-cred-api
+    environment:
+      ISSUER: http://keycloak:8080/realms/zlab-demo
+    networks: [net]
+
+  keycloak:
+    image: ${KEYCLOAK_IMAGE:-quay.io/keycloak/keycloak:26.8}
+    container_name: zlab-cred-keycloak
+    command: start-dev --import-realm
+    environment:          # fake values, for this demo only
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: fake-admin-password
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+    networks: [net]
+
+networks:
+  net:
+    name: zlab-cred-net

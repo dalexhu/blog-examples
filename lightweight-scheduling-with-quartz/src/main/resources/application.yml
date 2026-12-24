@@ -1,0 +1,20 @@
+spring:
+  main:
+    banner-mode: "off"
+  datasource:
+    url: jdbc:postgresql://zlab-jobs-db:5432/postgres
+    username: postgres
+    password: not-a-secret
+  quartz:
+    job-store-type: memory
+    wait-for-jobs-to-complete-on-shutdown: true
+    properties:
+      org.quartz.threadPool.threadCount: 5
+
+report-time: 4s        # how long the made-up report takes
+run-history-days: 30
+
+logging:
+  level:
+    root: warn
+    example: info

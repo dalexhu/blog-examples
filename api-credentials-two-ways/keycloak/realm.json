@@ -1,0 +1,36 @@
+{
+  "realm": "zlab-demo",
+  "enabled": true,
+  "accessTokenLifespan": 12,
+  "clientScopes": [
+    { "name": "reports:read", "protocol": "openid-connect", "attributes": { "include.in.token.scope": "true" } },
+    { "name": "reports:write", "protocol": "openid-connect", "attributes": { "include.in.token.scope": "true" } }
+  ],
+  "clients": [
+    {
+      "clientId": "report-bot",
+      "secret": "fake-secret-report-bot",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "defaultClientScopes": ["reports:read"],
+      "optionalClientScopes": ["reports:write"],
+      "protocolMappers": [
+        {
+          "name": "audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.client.audience": "report-api", "access.token.claim": "true" }
+        }
+      ]
+    },
+    {
+      "clientId": "report-api",
+      "secret": "fake-secret-report-api",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ]
+}
