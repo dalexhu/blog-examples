@@ -19,6 +19,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [gitea-or-gitlab](gitea-or-gitlab/) | [Self-Hosted Git for a Small Team: Gitea or GitLab](https://alexhu.dev/posts/gitea-or-gitlab/) |
 | [k3s-for-a-small-team](k3s-for-a-small-team/) | [k3s on a Few VMs: Start With Which Machine Will Fail](https://alexhu.dev/posts/k3s-for-a-small-team/) |
 | [k3s-storage-longhorn-or-nfs](k3s-storage-longhorn-or-nfs/) | [Storage in k3s: Longhorn, NFS or the Local Disk?](https://alexhu.dev/posts/k3s-storage-longhorn-or-nfs/) |
+| [dependency-inversion-and-cycles](dependency-inversion-and-cycles/) | [Breaking Circular Dependencies: Move Things First, Invert Second](https://alexhu.dev/posts/dependency-inversion-and-cycles/) |
+| [mysqldump-mysql-shell-or-xtrabackup](mysqldump-mysql-shell-or-xtrabackup/) | [mysqldump, MySQL Shell or XtraBackup](https://alexhu.dev/posts/mysqldump-mysql-shell-or-xtrabackup/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
