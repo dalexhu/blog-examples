@@ -43,6 +43,9 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [connector-j-charset](connector-j-charset/) | [After Upgrading the MySQL Driver, Some Characters Would No Longer Save](https://alexhu.dev/posts/connector-j-charset/) |
 | [sysbench-tls-default](sysbench-tls-default/) | [SSL Is Off, but sysbench Insists on It](https://alexhu.dev/posts/sysbench-tls-default/) |
 | [transactional-self-call](transactional-self-call/) | [@Transactional Was There, and Half the Data Was Saved Anyway](https://alexhu.dev/posts/transactional-self-call/) |
+| [stateless-hmac-codes](stateless-hmac-codes/) | [Do Verification Codes Need to Be Stored?](https://alexhu.dev/posts/stateless-hmac-codes/) |
+| [async-context](async-context/) | [With InheritableThreadLocal, the Background Task Got the Wrong User](https://alexhu.dev/posts/async-context/) |
+| [logrotate-lost-lines](logrotate-lost-lines/) | [Where Do the Lines Go When Logs Are Rotated?](https://alexhu.dev/posts/logrotate-lost-lines/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
