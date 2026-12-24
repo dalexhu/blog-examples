@@ -38,6 +38,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [nginx-stale-container-ip](nginx-stale-container-ip/) | [A Container Was Recreated, and nginx Sent the Requests to Somebody Else](https://alexhu.dev/posts/nginx-stale-container-ip/) |
 | [vite-build-version](vite-build-version/) | [Give Every Frontend Build a Version, but Keep It out of the Code](https://alexhu.dev/posts/frontend-build-version/) |
 | [qcow2-overlay-disks](qcow2-overlay-disks/) | [One System Image, Several Virtual Machines: Working with qcow2](https://alexhu.dev/posts/qcow2-overlay-disks/) |
+| [debounce-outlives-component](debounce-outlives-component/) | [The Component Is Gone, but Its Debounce Timer Isn't](https://alexhu.dev/posts/debounce-outlives-component/) |
+| [date-only-strings](date-only-strings/) | [Picked the 15th, Got the 14th: The Time Zone Trap in Date Strings](https://alexhu.dev/posts/date-only-strings/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
