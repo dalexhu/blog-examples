@@ -1,8 +1,8 @@
 # A version for every frontend build
 
 Builds a small Vite project twice, with the same source and two versions, and
-counts the JavaScript files that got a new name. A renamed file has to be
-downloaded again by every user.
+counts the JavaScript files that got a new name. A renamed file is not in
+any browser's cache yet.
 
 - `VERSION_IN=code`: Vite's `define` puts the version in the JavaScript
 - `VERSION_IN=html`: a small plugin in `vite.config.js` puts it in a `<meta>` tag
@@ -18,6 +18,10 @@ Docker, and access to the npm registry.
 ## Run
 
     ./run.sh
+
+To test the update notice, built for a site below `/shop/`:
+
+    ./test.sh
 
 ## Expected output
 

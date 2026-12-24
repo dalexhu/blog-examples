@@ -7,7 +7,10 @@ copy in ways that raise no error, and finds the rows again:
 - `compare.sh` compares 16 buckets, then only reads the rows of those that differ
 - replaying the missing part twice by primary key does no harm
 - an old event that arrives late does
-- time zones, character sets and NULL are made comparable first
+- time zones, character sets, NULL and separators are made comparable first
+
+`compare.sh` exits with 0 when both sides are identical, 1 when they differ and 2
+when the check itself failed.
 
 ## Requirements
 
@@ -17,7 +20,10 @@ Docker. No port is opened.
 
     ./run.sh
 
-It takes about 10 seconds once the image is there.
+It takes about 10 seconds once the image is there. To test `compare.sh` with small
+tables, such as empty ones, separators inside values and failing queries:
+
+    ./test.sh
 
 ## Expected output
 
@@ -44,7 +50,8 @@ It takes about 10 seconds once the image is there.
          id 14 different
 
 A checksum per bucket is a sum of CRC32 values. That finds accidents, not
-somebody who tampers with the data on purpose. Each check reads the whole table:
+somebody who tampers with the data on purpose. For tables that really matter, make
+the last check column by column. Each check reads the whole table:
 run it on a replica, and not at the busiest time of day.
 
 ## Clean up
