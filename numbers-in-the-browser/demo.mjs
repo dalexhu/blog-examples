@@ -31,9 +31,11 @@ const toNumber = (s) => {
   const t = s.trim()
   if (t === '') return null
   if (!/^-?\d+(\.\d+)?$/.test(t)) throw new Error(`not a number: ${t}`)
-  return Number(t)
+  const n = Number(t)
+  if (!Number.isFinite(n)) throw new Error('too large')
+  return n
 }
-console.log('strict:', ['', '12.5', '1,5'].map((s) => attempt(() => toNumber(s))).join(' | '))
+console.log('strict:', ['', '12.5', '1,5', '9'.repeat(400)].map((s) => attempt(() => toNumber(s))).join(' | '))
 
 console.log('== sorting')
 console.log('sort():               ', [10, 9, 1, 100].sort().join(' '))

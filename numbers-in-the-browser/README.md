@@ -34,7 +34,7 @@ Docker. No packages are downloaded besides the image.
     "1,5"    Number: NaN   parseFloat: 1
     "12abc"  Number: NaN   parseFloat: 12
     "1e3"    Number: 1000  parseFloat: 1000
-    strict:  | 12.5 | Error: not a number: 1,5
+    strict:  | 12.5 | Error: not a number: 1,5 | Error: too large
     == sorting
     sort():                1 10 100 9
     sort((a, b) => a - b): 1 9 10 100

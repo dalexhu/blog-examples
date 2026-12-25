@@ -29,6 +29,15 @@ Docker, and access to Maven Central. The first run downloads the libraries.
     Jackson 2, nothing registered     InvalidTypeIdException: Could not resolve type id 'cancelled' as a subtype of `Event`: known type ids = []
     Jackson 2, registered in a loop   Cancelled[id=7]
     Jackson 3, nothing registered     Cancelled[id=7]
+    Jackson 2, written and read again all the same
+    == two types with the same name: write one of each, and read them again
+    Jackson 2, registered unchecked   Closed[id=1] and Closed[id=2]
+    Jackson 3, nothing registered     Closed[id=1] and Closed[id=2]
+    == checking the names first
+    Event                             [created, paid, cancelled]
+    Copied                            IllegalStateException: "opened" is used by Opened and Closed
+    Blank                             IllegalStateException: NoText has no name
+    Missing                           IllegalStateException: NoName has no name
     == a type from a newer version of the other side
     without a default                 InvalidTypeIdException: Could not resolve type id 'pigeon' as a subtype of `Message`: known type ids = [mail, sms]
     with defaultImpl                  Unknown[type=pigeon, rest={to=ann}]

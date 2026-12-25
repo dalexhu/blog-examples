@@ -40,6 +40,7 @@ public class App {
         @DeleteMapping("/api/users/{id}") String delete(@PathVariable int id) { return "deleted " + id; }
         @PostMapping("/api/users/{id}/reset-password") String reset(@PathVariable int id) { return "reset " + id; }
         @GetMapping("/api/reports/users.csv") String export() { return "all users as CSV"; } // added last week
+        @RequestMapping("/api/old-export") String oldExport() { return "all users"; } // no method: answers all of them
     }
     static boolean can(Authentication user, String permission) { return user.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals(permission)); }
 
@@ -103,19 +104,30 @@ public class App {
         System.out.printf("%-40s%s%n", "GET /api/my-orders/2", call(apps.get("closed-errors"), "ann", "GET", "/api/my-orders/2").statusCode());
         System.out.println("== a test that calls every endpoint as somebody without the permission");
         Set<String> allowed = Set.of("GET /api/menu", "GET /api/orders/{id}", "GET /api/my-orders/{id}");
+        boolean passed = true;
         for (String p : List.of("open", "closed")) {
-            List<String> open = new ArrayList<>();
-            int all = 0;
+            Set<String> open = new TreeSet<>(), all = new HashSet<>();
             for (var info : apps.get(p).getBean(RequestMappingHandlerMapping.class).getHandlerMethods().keySet())
-                for (String pattern : info.getPatternValues()) for (var method : info.getMethodsCondition().getMethods()) {
+                for (String pattern : info.getPatternValues()) for (var method : methods(info)) {
                     if (!pattern.startsWith("/api/")) continue;
-                    all++;
-                    String name = method + " " + pattern;
+                    String name = (info.getMethodsCondition().getMethods().isEmpty() ? "any method" : method) + " " + pattern;
+                    all.add(name);
+                    if (call(apps.get(p), "nobody", method.name(), pattern.replaceAll("\\{[^}]+}", "1")).statusCode() != 401) passed = false;
                     if (call(apps.get(p), "ann", method.name(), pattern.replaceAll("\\{[^}]+}", "1")).statusCode() != 403 && !allowed.contains(name)) open.add(name);
                 }
-            Collections.sort(open);
-            System.out.printf("%-40s%s of %s endpoints open by mistake %s%n", p.equals("open") ? "rules, else open" : "rules, else closed", open.size(), all, open.isEmpty() ? "" : open);
+            System.out.printf("%-40s%s of %s open by mistake%n", p.equals("open") ? "rules, else open" : "rules, else closed", open.size(), all.size());
+            open.forEach(name -> System.out.println("  " + name));
+            if (p.equals("closed") && !open.isEmpty()) passed = false;
         }
+        for (String path : List.of("/api/menu", "/api/orders/1", "/api/my-orders/1")) passed &= call(apps.get("closed"), "ann", "GET", path).statusCode() == 200;
+        passed &= call(apps.get("closed"), "admin", "GET", "/api/users").statusCode() == 200;
+        System.out.println(passed ? "closed: nothing open by mistake, 401 without a login, and what is allowed works" : "FAILED");
         apps.values().forEach(ConfigurableApplicationContext::close);
+        if (!passed) System.exit(1);
+    }
+    // A mapping without a method answers every method, but getMethods() is empty. A loop over it would skip the mapping.
+    static Collection<RequestMethod> methods(org.springframework.web.servlet.mvc.method.RequestMappingInfo info) {
+        var methods = info.getMethodsCondition().getMethods();
+        return methods.isEmpty() ? List.of(RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.PATCH, RequestMethod.DELETE) : methods;
     }
 }

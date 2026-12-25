@@ -9,15 +9,17 @@ CREATE TABLE logs AS SELECT i AS id, timestamp '2025-01-01' + i * interval '1 mi
   md5(i::text) AS message FROM generate_series(1, 500000) i;
 VACUUM ANALYZE logs;
 
--- Run a query; return the index it used and the 8 kB pages it read.
+-- Run a query; return the index it used and how often it accessed an 8 kB block
+-- (found in shared buffers or not; a block that is needed twice counts twice).
 CREATE FUNCTION look(q text) RETURNS text LANGUAGE plpgsql AS $$
 DECLARE j json; BEGIN
   EXECUTE 'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) ' || q INTO j;
   RETURN rpad(coalesce(substring(j::text FROM '"Index Name": "([^"]+)"'), 'no index'), 16) ||
-    lpad(((j->0->'Plan'->>'Shared Hit Blocks')::int + (j->0->'Plan'->>'Shared Read Blocks')::int)::text, 7) || ' pages';
+    lpad(((j->0->'Plan'->>'Shared Hit Blocks')::int + (j->0->'Plan'->>'Shared Read Blocks')::int)::text, 7) || ' block accesses';
 END $$;
 CREATE FUNCTION show(label text, q text) RETURNS text LANGUAGE sql AS $$ SELECT rpad(label, 40) || look(q) $$;
-CREATE FUNCTION size(i text) RETURNS text LANGUAGE sql AS $$ SELECT rpad(i, 40) || lpad(pg_relation_size(i) / 8192 || '', 6) || ' pages' $$;
+-- The size of a table or an index in 8 kB pages.
+CREATE FUNCTION size(i text) RETURNS text LANGUAGE sql AS $$ SELECT rpad(i, 40) || lpad(pg_relation_size(i) / 8192 || '', 6) || ' pages in size' $$;
 \set day '''SELECT * FROM logs WHERE at >= ''''2025-06-01'''' AND at < ''''2025-06-02'''''''
 \set tag '''SELECT * FROM logs WHERE tags @> ARRAY[''''t42'''']'''
 \set json '''SELECT * FROM logs WHERE data @> ''''{"status": 404, "ip": "192.0.2.7"}'''''''

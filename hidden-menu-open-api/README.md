@@ -34,8 +34,12 @@ Docker, and access to Maven Central. The first run downloads the libraries.
     == the same order, when the error page is closed as well
     GET /api/my-orders/2                    403
     == a test that calls every endpoint as somebody without the permission
-    rules, else open                        2 of 7 endpoints open by mistake [GET /api/reports/users.csv, POST /api/users/{id}/reset-password]
-    rules, else closed                      0 of 7 endpoints open by mistake
+    rules, else open                        3 of 8 open by mistake
+      GET /api/reports/users.csv
+      POST /api/users/{id}/reset-password
+      any method /api/old-export
+    rules, else closed                      0 of 8 open by mistake
+    closed: nothing open by mistake, 401 without a login, and what is allowed works
 
 ## Clean up
 

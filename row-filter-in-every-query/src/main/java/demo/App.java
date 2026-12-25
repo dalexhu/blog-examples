@@ -33,6 +33,7 @@ public class App {
         @InterceptorIgnore(dataPermission = "true") @Select("SELECT * FROM orders") List<Order> ignored();
         @Update("UPDATE orders SET status = 'x' WHERE id = 4") int updateOther();
         @Delete("DELETE FROM orders WHERE id = 4") int deleteOther();
+        @Update("UPDATE orders SET status = #{status} WHERE id = #{id}") int updateStatus(Order form);
         @Insert("INSERT INTO orders VALUES (9, 20, 'new', 1)") int insertOther();
     }
 
@@ -83,6 +84,16 @@ public class App {
         try (SqlSession session = factory.openSession()) { row("UPDATE", session.getMapper(Orders.class).updateOther() + " rows"); }
         try (SqlSession session = factory.openSession()) { row("DELETE", session.getMapper(Orders.class).deleteOther() + " rows"); }
         try (SqlSession session = factory.openSession()) { row("INSERT for department 20", session.getMapper(Orders.class).insertOther() + " rows"); }
+        System.out.println("== a form for order 1, in department 10, sends dept = 20 as well");
+        Order form = new Order(); form.id = 1; form.dept = 20; form.status = "paid";
+        for (boolean everything : new boolean[] {true, false}) try (SqlSession session = factory.openSession()) {
+            Orders orders = session.getMapper(Orders.class);
+            int rows = everything ? orders.updateById(form) : orders.updateStatus(form);
+            try (var s = session.getConnection().createStatement(); var r = s.executeQuery("SELECT dept FROM orders WHERE id = 1")) {
+                r.next();
+                row(everything ? "UPDATE with all fields of the form" : "UPDATE with the status only", rows + " rows, order 1 is now in department " + r.getInt(1));
+            }
+        } // not committed
         System.out.println("== a background job, where there is no user");
         dept = null;
         try (SqlSession session = factory.openSession()) { row("selectList()", ids(session.getMapper(Orders.class).selectList(null))); }

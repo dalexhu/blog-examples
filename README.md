@@ -84,6 +84,10 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [json-type-not-registered](json-type-not-registered/) | [A New Type That Can Be Saved, but Not Read Back](https://alexhu.dev/posts/json-type-not-registered/) |
 | [memory-keeps-growing](memory-keeps-growing/) | [Memory Keeps Growing. Is It a Leak?](https://alexhu.dev/posts/memory-keeps-growing/) |
 | [who-changed-this-field](who-changed-this-field/) | [Who Changed This Field?](https://alexhu.dev/posts/who-changed-this-field/) |
+| [annotation-that-never-checked](annotation-that-never-checked/) | [It Says @NotBlank, and the Blank Name Was Saved Anyway](https://alexhu.dev/posts/annotation-that-never-checked/) |
+| [cached-object-after-an-upgrade](cached-object-after-an-upgrade/) | [One New Field, and Nothing in the Cache Can Be Read](https://alexhu.dev/posts/cached-object-after-an-upgrade/) |
+| [same-sql-other-database](same-sql-other-database/) | [The Same SQL Gives a Different Answer in PostgreSQL](https://alexhu.dev/posts/same-sql-other-database/) |
+| [one-row-per-parameter](one-row-per-parameter/) | [One Row per Parameter: Easy to Store, and Then?](https://alexhu.dev/posts/one-row-per-parameter/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

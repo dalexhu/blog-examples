@@ -47,14 +47,32 @@ public class App {
     @JsonTypeName("created") public record Created(int id) implements Event {}
     @JsonTypeName("paid") public record Paid(int id) implements Event {}
     @JsonTypeName("cancelled") public record Cancelled(int id) implements Event {}
-    static JsonMapper sealedMapper() {
-        JsonMapper mapper = new JsonMapper();
-        for (Class<?> type : Event.class.getPermittedSubclasses()) {
-            if (type.getAnnotation(JsonTypeName.class) == null) throw new IllegalStateException(type + " has no @JsonTypeName");
-            mapper.registerSubtypes(type);
+    // Direct subtypes only. A sealed interface below this one would need another round.
+    static Map<String, Class<?>> names(Class<?> parent) {
+        Map<String, Class<?>> names = new LinkedHashMap<>();
+        for (Class<?> type : parent.getPermittedSubclasses()) {
+            JsonTypeName name = type.getAnnotation(JsonTypeName.class);
+            if (name == null || name.value().isBlank()) throw new IllegalStateException(type.getSimpleName() + " has no name");
+            Class<?> other = names.put(name.value(), type);
+            if (other != null) throw new IllegalStateException("\"" + name.value() + "\" is used by " + other.getSimpleName() + " and " + type.getSimpleName());
         }
+        return names;
+    }
+    static JsonMapper sealedMapper(Class<?> parent) {
+        JsonMapper mapper = new JsonMapper();
+        names(parent).values().forEach(mapper::registerSubtypes); // only after all names have been checked
         return mapper;
     }
+
+    // Three mistakes that the compiler accepts.
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
+    public sealed interface Copied permits Opened, Closed {}
+    @JsonTypeName("opened") public record Opened(int id) implements Copied {}
+    @JsonTypeName("opened") public record Closed(int id) implements Copied {} // copied, and the name wasn't changed
+    public sealed interface Blank permits NoText {}
+    @JsonTypeName("") public record NoText(int id) implements Blank {}
+    public sealed interface Missing permits NoName {}
+    public record NoName(int id) implements Missing {}
 
     // 4. Unknown types get a class of their own.
     @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type", defaultImpl = Unknown.class, visible = true)
@@ -83,8 +101,26 @@ public class App {
         System.out.println("== a sealed interface");
         String cancelled = "{\"type\":\"cancelled\",\"id\":7}";
         row("Jackson 2, nothing registered", () -> json.readValue(cancelled, Event.class));
-        row("Jackson 2, registered in a loop", () -> sealedMapper().readValue(cancelled, Event.class));
+        row("Jackson 2, registered in a loop", () -> sealedMapper(Event.class).readValue(cancelled, Event.class));
         row("Jackson 3, nothing registered", () -> new tools.jackson.databind.json.JsonMapper().readValue(cancelled, Event.class));
+        row("Jackson 2, written and read again", () -> {
+            JsonMapper mapper = sealedMapper(Event.class);
+            for (Event e : List.of(new Created(1), new Paid(2), new Cancelled(3)))
+                if (!mapper.readValue(mapper.writeValueAsString(e), Event.class).equals(e)) throw new IllegalStateException("not the same: " + e);
+            return "all the same";
+        });
+        System.out.println("== two types with the same name: write one of each, and read them again");
+        row("Jackson 2, registered unchecked", () -> {
+            JsonMapper mapper = new JsonMapper();
+            for (Class<?> type : Copied.class.getPermittedSubclasses()) mapper.registerSubtypes(type);
+            return mapper.readValue(mapper.writeValueAsString(new Opened(1)), Copied.class) + " and " + mapper.readValue(mapper.writeValueAsString(new Closed(2)), Copied.class);
+        });
+        row("Jackson 3, nothing registered", () -> {
+            var mapper = new tools.jackson.databind.json.JsonMapper();
+            return mapper.readValue(mapper.writeValueAsString(new Opened(1)), Copied.class) + " and " + mapper.readValue(mapper.writeValueAsString(new Closed(2)), Copied.class);
+        });
+        System.out.println("== checking the names first");
+        for (Class<?> parent : List.of(Event.class, Copied.class, Blank.class, Missing.class)) row(parent.getSimpleName(), () -> names(parent).keySet());
         System.out.println("== a type from a newer version of the other side");
         row("without a default", () -> json.readValue("{\"type\":\"pigeon\",\"to\":\"ann\"}", Message.class));
         row("with defaultImpl", () -> json.readValue("{\"type\":\"pigeon\",\"to\":\"ann\"}", Tolerant.class));

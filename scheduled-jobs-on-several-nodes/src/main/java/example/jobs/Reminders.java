@@ -27,8 +27,9 @@ public class Reminders {
         for (int invoice = 1; invoice <= steps; invoice++) {
             Thread.sleep(stepTime);
             db.update("INSERT INTO sent (invoice, node) VALUES (?, ?)", invoice, node);
-            db.update("INSERT INTO sent_once (invoice, due_on, node) VALUES (?, current_date, ?) ON CONFLICT DO NOTHING",
-                    invoice, node);
+            // The date comes from the invoice. With current_date, a rerun after midnight would have a new key.
+            db.update("INSERT INTO sent_once (invoice, due_on, node) SELECT id, due_on, ? FROM invoices WHERE id = ? ON CONFLICT DO NOTHING",
+                    node, invoice);
         }
         db.update("UPDATE runs SET finished = clock_timestamp() WHERE id = ?", id);
     }

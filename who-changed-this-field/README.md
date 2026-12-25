@@ -22,7 +22,8 @@ Docker.
     a field that is not on the list         application: 0    trigger: 0
     rolled back                             application: 0    trigger: 0
     == who does the trigger think it was?
-    nobody told the database                database user postgres
+    an UPDATE by hand                       database user postgres
+    the application, but it forgot to say   database user postgres
     set for the transaction                 ann
       the next request, same connection     database user postgres
     set for the session                     ann
@@ -30,6 +31,7 @@ Docker.
     == a key made of two columns, joined with a comma
     A,1 + 2 and A + 1,2                     the same key
     the same as JSON                        different
+    what the trigger stores                 {"code": "A,1", "line": "2"}
     == what was the credit before the last three changes?
     credit | 400 | 500
     credit | 500 | 450

@@ -30,6 +30,9 @@ Docker, and access to Maven Central. The first run downloads the libraries.
     UPDATE                                    0 rows
     DELETE                                    0 rows
     INSERT for department 20                  1 rows
+    == a form for order 1, in department 10, sends dept = 20 as well
+    UPDATE with all fields of the form        1 rows, order 1 is now in department 20
+    UPDATE with the status only               1 rows, order 1 is now in department 10
     == a background job, where there is no user
     selectList()                              [1, 2, 3, 4]
     == adding the condition yourself

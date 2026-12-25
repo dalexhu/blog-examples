@@ -14,13 +14,14 @@ DECLARE o customers; BEGIN
   IF o.credit IS DISTINCT FROM p_credit THEN INSERT INTO history (source, table_name, row_key, field, old_value, new_value, changed_by) VALUES ('application', 'customers', jsonb_build_object('id', p_id), 'credit', o.credit, p_credit, p_user); END IF;
 END $$;
 
--- The trigger compares only the fields it is told to. Its arguments: the key, then the fields.
+-- The trigger compares only the fields it is told to. Its arguments: the columns of the key, separated by commas, then the fields.
 CREATE FUNCTION write_history() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE o jsonb := to_jsonb(OLD); n jsonb := to_jsonb(NEW); f text; BEGIN
+DECLARE o jsonb := to_jsonb(OLD); n jsonb := to_jsonb(NEW); key jsonb; f text; BEGIN
+  SELECT jsonb_object_agg(k, n->k) INTO key FROM unnest(string_to_array(TG_ARGV[0], ',')) k;
   FOREACH f IN ARRAY TG_ARGV[1:] LOOP
     IF o->f IS DISTINCT FROM n->f THEN
       INSERT INTO history (source, table_name, row_key, field, old_value, new_value, changed_by)
-      VALUES ('trigger', TG_TABLE_NAME, jsonb_build_object(TG_ARGV[0], n->TG_ARGV[0]), f, o->>f, n->>f,
+      VALUES ('trigger', TG_TABLE_NAME, key, f, o->>f, n->>f,
               coalesce(nullif(current_setting('app.user', true), ''), 'database user ' || session_user));
     END IF;
   END LOOP;
@@ -50,9 +51,12 @@ ROLLBACK;
 SELECT report('rolled back');
 
 \echo == who does the trigger think it was?
-\set who 'SELECT rpad(:label, 40) || changed_by FROM history ORDER BY id DESC LIMIT 1;'
+\set who 'SELECT rpad(:label, 40) || changed_by FROM history WHERE source = ''trigger'' ORDER BY id DESC LIMIT 1;'
 UPDATE customers SET credit = credit + 1 WHERE id = 1;
-\set label '\'nobody told the database\''
+\set label '\'an UPDATE by hand\''
+:who
+SELECT app_save('ann', 1, 'Ann', 300) \g /dev/null
+\set label '\'the application, but it forgot to say\''
 :who
 BEGIN; SELECT set_config('app.user', 'ann', true) \g /dev/null
 UPDATE customers SET credit = credit + 1 WHERE id = 1; COMMIT;
@@ -73,6 +77,12 @@ SELECT set_config('app.user', '', false) \g /dev/null
 \echo == a key made of two columns, joined with a comma
 SELECT rpad('A,1 + 2 and A + 1,2', 40) || CASE WHEN concat_ws(',', 'A,1', '2') = concat_ws(',', 'A', '1,2') THEN 'the same key' ELSE 'different' END;
 SELECT rpad('the same as JSON', 40) || CASE WHEN jsonb_build_object('code', 'A,1', 'line', '2') = jsonb_build_object('code', 'A', 'line', '1,2') THEN 'the same key' ELSE 'different' END;
+
+CREATE TABLE lines (code text, line text, qty int, PRIMARY KEY (code, line));
+INSERT INTO lines VALUES ('A,1', '2', 5);
+CREATE TRIGGER lines_history AFTER UPDATE ON lines FOR EACH ROW EXECUTE FUNCTION write_history('code,line', 'qty');
+UPDATE lines SET qty = 6;
+SELECT rpad('what the trigger stores', 40) || row_key FROM history WHERE table_name = 'lines';
 
 \echo == what was the credit before the last three changes?
 DELETE FROM history;

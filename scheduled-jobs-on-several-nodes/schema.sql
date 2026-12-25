@@ -13,6 +13,12 @@ CREATE TABLE sent (
     node    TEXT NOT NULL
 );
 
+CREATE TABLE invoices (
+    id     INT  PRIMARY KEY,
+    due_on DATE NOT NULL
+);
+INSERT INTO invoices SELECT i, DATE '2026-01-31' FROM generate_series(1, 100) i;
+
 -- Reminders sent once: the key says what "the same reminder" means.
 CREATE TABLE sent_once (
     invoice INT  NOT NULL,
