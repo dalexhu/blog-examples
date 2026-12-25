@@ -1,0 +1,7 @@
+name: a second reminder after a week
+status: pending, waiting for a decision from sales
+given:
+  A-1: { status: UNPAID, created: now-9d }
+run: [now-6d, now+1d]
+then:
+  reminders: [A-1, A-1]

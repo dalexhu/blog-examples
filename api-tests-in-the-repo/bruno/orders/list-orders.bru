@@ -1,0 +1,20 @@
+meta {
+  name: List open orders
+  type: http
+  seq: 2
+  tags: [
+    read
+  ]
+}
+
+get {
+  url: {{baseUrl}}/orders?status=OPEN
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.results.filteredBy: eq OPEN
+}

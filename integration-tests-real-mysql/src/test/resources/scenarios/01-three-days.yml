@@ -1,0 +1,8 @@
+name: unpaid for exactly three days, one reminder
+given:
+  A-1: { status: UNPAID, created: now-3d }
+  A-2: { status: UNPAID, created: now-71h }
+  A-3: { status: PAID,   created: now-9d }
+run: [now]
+then:
+  reminders: [A-1]

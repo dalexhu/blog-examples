@@ -1,0 +1,25 @@
+<!doctype html>
+<title>Orders</title>
+<p id="notice"></p>
+<h1>Orders</h1>
+<p role="alert"></p>
+<ul></ul>
+<script>
+  const $ = (s) => document.querySelector(s)
+  async function load() {
+    const response = await fetch('/api/orders')
+    if (!response.ok) { $('[role=alert]').textContent = 'The orders could not be loaded.'; return }
+    $('ul').replaceChildren(...(await response.json()).map((order) => {
+      const row = document.createElement('li')
+      row.append(`${order.id} $${Number(order.total).toFixed(2)} `)
+      const button = document.createElement('button')
+      button.className = 'btn-cancel'
+      button.textContent = 'Cancel'
+      button.onclick = async () => { await fetch(`/api/orders/${order.id}/cancel`, { method: 'POST' }); load() }
+      row.append(button)
+      return row
+    }))
+  }
+  fetch('/api/notice').then((r) => r.json()).then((n) => { $('#notice').textContent = n.text })
+  load()
+</script>

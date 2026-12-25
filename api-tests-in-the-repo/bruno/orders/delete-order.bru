@@ -1,0 +1,19 @@
+meta {
+  name: Delete it again
+  type: http
+  seq: 5
+  tags: [
+    write
+  ]
+}
+
+delete {
+  url: {{baseUrl}}/orders/{{newId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}

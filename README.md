@@ -95,6 +95,10 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [unit-test-layers](unit-test-layers/) | [Testing Across Frontend and Backend (2): Three Layers of Unit Tests, Each Minding Its Own Business](https://alexhu.dev/posts/testing-2-unit-test-layers/) |
 | [architecture-tests-that-check](architecture-tests-that-check/) | [Testing Across Frontend and Backend (3): The Boundary Test Was Always Green, Because It Checked Nothing](https://alexhu.dev/posts/testing-3-module-boundaries/) |
 | [who-was-on-the-server](who-was-on-the-server/) | [Who Was on This Server Last Night? What JumpServer Solves for a Small Team](https://alexhu.dev/posts/jumpserver-for-a-small-team/) |
+| [integration-tests-real-mysql](integration-tests-real-mysql/) | [Testing Across Frontend and Backend (4): A Fake Database Always Agrees, So Test SQL on a Real MySQL](https://alexhu.dev/posts/testing-4-integration-tests/) |
+| [api-tests-in-the-repo](api-tests-in-the-repo/) | [Testing Across Frontend and Backend (5): Keep API Tests With the Code, and Reads Apart From Writes](https://alexhu.dev/posts/testing-5-api-tests/) |
+| [browser-tests-mock-and-live](browser-tests-mock-and-live/) | [Testing Across Frontend and Backend (6): Browser Tests in Two Sets, With a Fake Backend and With the Real One](https://alexhu.dev/posts/testing-6-browser-tests/) |
+| [sonarqube-quality-gate](sonarqube-quality-gate/) | [A SonarQube Quality Gate for Frontend and Backend, and What Green Really Means](https://alexhu.dev/posts/sonarqube-quality-gate/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

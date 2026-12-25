@@ -1,0 +1,6 @@
+name: the job runs again, nobody is reminded twice
+given:
+  A-1: { status: UNPAID, created: now-5d }
+run: [now, now, now+1d]
+then:
+  reminders: [A-1]

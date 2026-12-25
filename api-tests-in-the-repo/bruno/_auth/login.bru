@@ -1,0 +1,23 @@
+meta {
+  name: Log in
+  type: http
+  seq: 1
+  tags: [
+    auth
+  ]
+}
+
+post {
+  url: {{baseUrl}}/login
+  body: none
+  auth: none
+}
+
+script:post-response {
+  bru.setVar("token", res.body.results.token);
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
