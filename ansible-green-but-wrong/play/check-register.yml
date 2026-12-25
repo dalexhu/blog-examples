@@ -1,0 +1,16 @@
+# A step that only reads, and one that uses what it read.
+- name: Use the output of a command
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: Read the version
+      ansible.builtin.command: cat /etc/debian_version
+      register: version
+      changed_when: false
+      check_mode: "{{ false if always_read | default(false) | bool else omit }}"
+
+    - name: Use it
+      ansible.builtin.copy:
+        content: "running on {{ version.stdout_lines[0] }}\n"
+        dest: /etc/demo-version
+        mode: "0644"

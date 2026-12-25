@@ -1,0 +1,10 @@
+# host_vars says keep_alive, this says keepalive_seconds: the default wins, without a word.
+- name: A default hides a typo
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: Write the value
+      ansible.builtin.copy:
+        content: "{{ keepalive_seconds | default(65) }}\n"
+        dest: /etc/demo-keepalive
+        mode: "0644"

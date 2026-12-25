@@ -1,0 +1,10 @@
+# The first command of the pipe fails. The shell reports only the last one.
+- name: Backup through a pipe
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: Dump and compress
+      ansible.builtin.shell: "{{ 'set -o pipefail; ' if safe | default(false) | bool else '' }}cat /no/such/database | gzip > /tmp/backup.gz"
+      args:
+        executable: /bin/bash
+      changed_when: true

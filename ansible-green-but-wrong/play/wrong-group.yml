@@ -1,0 +1,6 @@
+- name: The group is called web, not webs
+  hosts: webs
+  gather_facts: false
+  tasks:
+    - name: Never runs
+      ansible.builtin.command: "true"

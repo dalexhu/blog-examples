@@ -1,5 +1,5 @@
 #!/bin/sh
-# What Ansible does for a few servers, and the ways it can fool you. Needs only Docker.
+# What Ansible does for a few servers. Needs only Docker.
 set -eu
 cd "$(dirname "$0")"
 P=zlab-ans; NODES="web1 web2 web3"
@@ -8,13 +8,15 @@ trap cleanup EXIT
 cleanup
 docker build -q -t $P-node . >/dev/null
 docker network create $P-net >/dev/null
-for n in $NODES ctl; do docker run -d --name $P-$n --hostname $n --network $P-net --network-alias $n $P-node >/dev/null; done
+start() { docker run -d --name $P-$n --hostname $n --network $P-net --network-alias $n $P-node >/dev/null; }
+for n in $NODES ctl; do n=$n start; done
 docker cp -q play $P-ctl:/play
 ctl() { docker exec -w /play $P-ctl "$@"; }
 on() { n=$1; shift; docker exec $P-$n sh -c "$*"; }
 ctl ssh-keygen -q -t ed25519 -N '' -f /root/.ssh/id_ed25519
 key=$(ctl cat /root/.ssh/id_ed25519.pub)
-for n in $NODES; do on $n "umask 077; echo '$key' > /root/.ssh/authorized_keys"; done
+letin() { on $1 "umask 077; echo '$key' > /root/.ssh/authorized_keys"; }
+for n in $NODES; do letin $n; done
 
 ctl ansible web -m ping >/dev/null 2>&1 || { echo "The servers can't be reached over SSH." >&2; exit 1; }
 
@@ -39,6 +41,23 @@ echo "  on web2, still: $(on web2 'grep -o "keepalive_timeout [0-9]*" /etc/nginx
 play site.yml | recap
 echo "  on web2, now:   $(on web2 'grep -o "keepalive_timeout [0-9]*" /etc/nginx/nginx.conf')"
 
+title "A daily check needs more than the exit code"
+on web2 "sed -i 's/keepalive_timeout 65/keepalive_timeout 5/' /etc/nginx/nginx.conf"
+rc=0; ctl ansible-playbook site.yml --check >/dev/null 2>&1 || rc=$?
+echo "  web2 is different again, and --check exits with $rc"
+rc=0; ctl sh drift.sh || rc=$?
+echo "  drift.sh exits with $rc"
+play site.yml >/dev/null
+rc=0; ctl sh drift.sh || rc=$?
+echo "  put right, drift.sh exits with $rc"
+
+title "A difference on purpose: host_vars/web3.yml"
+ctl sh -c 'mkdir -p host_vars; printf "# Behind an old proxy that closes idle connections after 30 s\nkeepalive: 25\n" > host_vars/web3.yml'
+play site.yml | recap
+for n in $NODES; do echo "  $n: $(on $n 'grep -o "keepalive_timeout [0-9]*" /etc/nginx/nginx.conf')"; done
+rc=0; ctl sh drift.sh || rc=$?
+echo "  drift.sh exits with $rc"
+
 title "A configuration with a syntax error never reaches the server"
 play release.yml -e keepalive=sixty | grep -E '^fatal|^web' | grep -oE '^fatal: \[web[0-9]\]|failed to validate' | paste -sd ' ' - | sed 's/^/  /'
 pages
@@ -50,44 +69,13 @@ play release.yml >/dev/null
 title "The same bad release, one server at a time"
 play release.yml -e page_status=500 -e '{"page_text": "version 2"}' -e batch=1 | recap
 pages
-play release.yml >/dev/null
-
-title "Two at a time, and only web1 fails: the rest goes on"
-ctl sh -c 'mkdir -p host_vars; echo "page_status: 500" > host_vars/web1.yml'
-play release.yml -e '{"page_text": "version 2"}' -e batch=2 | recap
+echo "  back to the old version:"
+play release.yml -e batch=1 | recap
 pages
-play release.yml -e page_status=200 >/dev/null
-title "The same, with max_fail_percentage: 0"
-play release.yml -e '{"page_text": "version 2"}' -e batch=2 -e max_fail=0 | recap
+
+title "web2 is lost; an empty machine takes its place"
+docker rm -fv $P-web2 >/dev/null
+n=web2 start; letin web2; sleep 1
+echo "  before: $(on web2 'curl -s -m 2 http://127.0.0.1/ || echo no answer')"
+play site.yml | recap
 pages
-ctl rm host_vars/web1.yml
-play release.yml >/dev/null
-
-title "Trap: --check skips commands"
-echo "  --check: $(play check-skips.yml --check | recap)"
-echo "  1st run: $(play check-skips.yml | recap)"
-echo "  2nd run: $(play check-skips.yml | recap)"
-
-title "Trap: the handler that never ran"
-V='{"page_text": "version 3"}'
-echo "  a later step fails: $(play handler-lost.yml -e "$V" -e later_step=false | recap)"
-echo "  fixed, run again:   $(play handler-lost.yml -e "$V" -e later_step=true | recap)"
-echo "  in the file: $(on web1 'grep -o "version [0-9]" /etc/nginx/nginx.conf'); served: $(on web1 'curl -s http://127.0.0.1/')"
-play release.yml >/dev/null; on web1 'nginx -s reload 2>/dev/null'
-echo "  with --force-handlers: $(play handler-lost.yml --force-handlers -e "$V" -e later_step=false | recap)"
-echo "  in the file: $(on web1 'grep -o "version [0-9]" /etc/nginx/nginx.conf'); served: $(on web1 'sleep 1; curl -s http://127.0.0.1/')"
-
-title "Trap: deleted from the playbook, still on the server"
-play files.yml -e '{"jobs": ["report", "old-sync"]}' >/dev/null
-play files.yml -e '{"jobs": ["report"]}' | recap
-echo "  still there: $(on web1 'ls /etc/demo-jobs | grep old-sync')"
-play files.yml -e '{"jobs": ["report"], "gone": ["old-sync"]}' | recap
-echo "  after state: absent: $(on web1 'ls /etc/demo-jobs')"
-
-title "Trap: --diff can print a password that Vault keeps encrypted"
-ctl sh -c 'echo demo-vault-pass > /root/vp; echo "db_password: not-a-real-one" > vault.yml; ansible-vault encrypt --vault-password-file /root/vp vault.yml 2>/dev/null'
-echo "  in Git:                           $(ctl head -c 14 vault.yml)"
-secret() { ctl "$@" secret.yml --check --diff --vault-password-file /root/vp 2>/dev/null | grep -E 'DB_PASSWORD' || echo "(not shown)"; }
-echo "  ansible-core 2.18.6:              $(secret /opt/ansible-old/bin/ansible-playbook)"
-echo "  ansible-core 2.22.1:              $(secret ansible-playbook)"
-echo "  ansible-core 2.18.6, diff: false: $(secret /opt/ansible-old/bin/ansible-playbook -e show_diff=false)"

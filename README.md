@@ -99,7 +99,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [api-tests-in-the-repo](api-tests-in-the-repo/) | [Testing Across Frontend and Backend (5): Keep API Tests With the Code, and Reads Apart From Writes](https://alexhu.dev/posts/testing-5-api-tests/) |
 | [browser-tests-mock-and-live](browser-tests-mock-and-live/) | [Testing Across Frontend and Backend (6): Browser Tests in Two Sets, With a Fake Backend and With the Real One](https://alexhu.dev/posts/testing-6-browser-tests/) |
 | [sonarqube-quality-gate](sonarqube-quality-gate/) | [A SonarQube Quality Gate for Frontend and Backend, and What Green Really Means](https://alexhu.dev/posts/sonarqube-quality-gate/) |
-| [ansible-one-server-differs](ansible-one-server-differs/) | [Three Identical Servers, and One Is Different: What Ansible Does for Operations](https://alexhu.dev/posts/ansible-one-server-differs/) |
+| [ansible-one-server-differs](ansible-one-server-differs/) | [Managing Servers with Ansible (1): Three Identical Servers, and One Is Different](https://alexhu.dev/posts/ansible-one-server-differs/) |
+| [ansible-green-but-wrong](ansible-green-but-wrong/) | [Managing Servers with Ansible (2): All Green, and Still Wrong](https://alexhu.dev/posts/ansible-green-but-wrong/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
