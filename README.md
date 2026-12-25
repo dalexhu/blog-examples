@@ -33,6 +33,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [seaweedfs-fuse-mount](seaweedfs-fuse-mount/) | [Mounting Object Storage as a Directory: What weed mount Can and Cannot Do](https://alexhu.dev/posts/seaweedfs-fuse-mount/) |
 | [modular-monolith-layers](modular-monolith-layers/) | [Layers in a Modular Monolith: A Dozen Modules, One Program](https://alexhu.dev/posts/modular-monolith-layers/) |
 | [one-codebase-many-customers](one-codebase-many-customers/) | [One Codebase, Many Customers: Give Each Kind of Difference Its Place](https://alexhu.dev/posts/one-codebase-many-customers/) |
+| [agent-lock-and-tokens](agent-lock-and-tokens/) | [OpenClaw Is Fun. Someone Still Has to Read the Code](https://alexhu.dev/posts/openclaw-and-the-code/) |
 | [ai-ops-guardrails](ai-ops-guardrails/) | [Before AI Touches Your Servers, Draw the Lines](https://alexhu.dev/posts/guardrails-for-ai-ops/) |
 | [cdc-reconcile](cdc-reconcile/) | [CDC Has Caught Up. Is the Data the Same?](https://alexhu.dev/posts/cdc-reconcile-and-resume/) |
 | [nginx-stale-container-ip](nginx-stale-container-ip/) | [A Container Was Recreated, and nginx Sent the Requests to Somebody Else](https://alexhu.dev/posts/nginx-stale-container-ip/) |
