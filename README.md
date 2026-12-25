@@ -104,6 +104,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [ansible-green-but-wrong](ansible-green-but-wrong/) | [Managing Servers with Ansible (2): All Green, and Still Wrong](https://alexhu.dev/posts/ansible-green-but-wrong/) |
 | [ansible-rolling-updates](ansible-rolling-updates/) | [Managing Servers with Ansible (3): Update and Reboot Three Servers, and Nobody Notices](https://alexhu.dev/posts/ansible-rolling-updates/) |
 | [code-gets-messier](code-gets-messier/) | [Why Code Keeps Getting Messier](https://alexhu.dev/posts/code-gets-messier/) |
+| [spring-boot-layers](spring-boot-layers/) | [Layers in a Spring Boot Backend: Who May Call Whom](https://alexhu.dev/posts/spring-boot-layers/) |
+| [weekly-delivery-loop](weekly-delivery-loop/) | [A Release Every Week from Two-Week Iterations](https://alexhu.dev/posts/weekly-delivery-loop/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
