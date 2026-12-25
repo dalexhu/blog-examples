@@ -72,6 +72,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [disk-full-no-files](disk-full-no-files/) | [The Disk Is Full, and You Can't Find What Fills It](https://alexhu.dev/posts/disk-full-no-files/) |
 | [revert-a-merge](revert-a-merge/) | [You Reverted a Merge, and Now It Won't Merge Again](https://alexhu.dev/posts/revert-a-merge/) |
 | [logged-out-token-still-works](logged-out-token-still-works/) | [Logged Out, and the Token Still Works](https://alexhu.dev/posts/logged-out-token-still-works/) |
+| [ssh-cancelled-still-running](ssh-cancelled-still-running/) | [You Cancelled the SSH Command, and the Server Is Still Running It](https://alexhu.dev/posts/ssh-cancelled-still-running/) |
+| [alter-table-waits](alter-table-waits/) | [Just Adding a Column, and Nobody Can Read the Table](https://alexhu.dev/posts/alter-table-waits/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
