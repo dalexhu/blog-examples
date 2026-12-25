@@ -1,0 +1,21 @@
+# A task fails after the configuration was written, before the handler ran.
+- name: Handler lost
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: nginx configuration
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/nginx.conf
+        mode: "0644"
+      notify: reload nginx
+
+    - name: Some later step
+      ansible.builtin.command: "{{ later_step }}"
+      changed_when: false
+
+  handlers:
+    - name: reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

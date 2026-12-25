@@ -1,0 +1,22 @@
+- name: Two files
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: Directory
+      ansible.builtin.file:
+        path: /etc/demo-jobs
+        state: directory
+        mode: "0755"
+
+    - name: Jobs that should exist
+      ansible.builtin.copy:
+        content: "run {{ item }}\n"
+        dest: "/etc/demo-jobs/{{ item }}"
+        mode: "0644"
+      loop: "{{ jobs }}"
+
+    - name: Jobs that should be gone
+      ansible.builtin.file:
+        path: "/etc/demo-jobs/{{ item }}"
+        state: absent
+      loop: "{{ gone | default([]) }}"

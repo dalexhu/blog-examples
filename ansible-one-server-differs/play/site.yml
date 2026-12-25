@@ -1,0 +1,28 @@
+# What every web server should look like. Safe to run again at any time.
+- name: Web servers
+  hosts: web
+  gather_facts: false
+  tasks:
+    - name: nginx is installed
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: nginx configuration
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/nginx.conf
+        mode: "0644"
+        validate: nginx -t -c %s
+      notify: reload nginx
+
+    - name: nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+
+  handlers:
+    - name: reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

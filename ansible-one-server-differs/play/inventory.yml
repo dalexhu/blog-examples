@@ -1,0 +1,9 @@
+web:
+  hosts:
+    web1:
+    web2:
+    web3:
+  vars:
+    ansible_user: root
+    page_text: "version 1"
+    keepalive: 65

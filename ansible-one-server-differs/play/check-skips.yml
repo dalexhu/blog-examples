@@ -1,0 +1,7 @@
+# --check can't know what a command would do, so it skips it.
+- name: Check mode and commands
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: Append a line with a shell command
+      ansible.builtin.shell: echo "vm.swappiness=10" >> /etc/demo-sysctl.conf

@@ -1,0 +1,9 @@
+# Managed by Ansible. Changes made here by hand will be overwritten.
+events {}
+http {
+  keepalive_timeout {{ keepalive }};
+  server {
+    listen 80;
+    location / { return {{ page_status | default(200) }} "{{ page_text }}\n"; }
+  }
+}
