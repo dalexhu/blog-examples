@@ -1,0 +1,9 @@
+- name: Web servers
+  hosts: web
+  gather_facts: false
+  tasks:
+    - name: Settings of the app
+      ansible.builtin.template:
+        src: app.conf.j2
+        dest: /etc/app.conf
+        mode: "0644"

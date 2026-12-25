@@ -1,0 +1,18 @@
+#!/bin/sh
+# Runs on the pipeline machine, the only one with keys to the servers.
+#   pipeline preview COMMIT        --check with an account that can only read
+#   pipeline preview-root COMMIT   the same with the full account, to show the risk
+#   pipeline approve COMMIT
+#   pipeline apply COMMIT          only what was approved
+set -eu
+commit=$(git -C /srv/repo.git rev-parse --verify --quiet "$2^{commit}") || { echo "no such commit" >&2; exit 2; }
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+git -C /srv/repo.git archive "$commit" | tar x -C "$work"; chmod 755 "$work"; cd "$work"
+case "$1" in
+  preview)      runuser -u preview -- env HOME=/home/preview ansible-playbook -u preview site.yml --check --diff ;;
+  preview-root) ansible-playbook -u root site.yml --check --diff ;;
+  approve)      echo "$commit" >> /srv/approved ;;
+  apply)        grep -qx "$commit" /srv/approved 2>/dev/null || { echo "refused: this commit is not approved" >&2; exit 1; }
+                ansible-playbook -u root site.yml --diff ;;
+  *)            exit 2 ;;
+esac
