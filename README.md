@@ -46,6 +46,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [transactional-self-call](transactional-self-call/) | [@Transactional Was There, and Half the Data Was Saved Anyway](https://alexhu.dev/posts/transactional-self-call/) |
 | [stateless-hmac-codes](stateless-hmac-codes/) | [Do Verification Codes Need to Be Stored?](https://alexhu.dev/posts/stateless-hmac-codes/) |
 | [async-context](async-context/) | [With InheritableThreadLocal, the Background Task Got the Wrong User](https://alexhu.dev/posts/async-context/) |
+| [java-25-virtual-threads](java-25-virtual-threads/) | [Java 25 Is Here. Are Virtual Threads Ready Now?](https://alexhu.dev/posts/java-25-virtual-threads/) |
 | [logrotate-lost-lines](logrotate-lost-lines/) | [Where Do the Lines Go When Logs Are Rotated?](https://alexhu.dev/posts/logrotate-lost-lines/) |
 | [letsencrypt-renewal](letsencrypt-renewal/) | [Let's Encrypt: Getting a Certificate Is Easy, Renewing Is the Hard Part](https://alexhu.dev/posts/letsencrypt-renewal/) |
 | [jar-conflict](jar-conflict/) | [The Class Is There, but Its Method Isn't](https://alexhu.dev/posts/jar-conflict/) |
