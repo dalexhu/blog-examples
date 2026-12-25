@@ -1,0 +1,7 @@
+{
+  "name": "rules-that-never-ran",
+  "private": true,
+  "type": "module",
+  "dependencies": { "vue": "3.5.22", "element-plus": "2.13.5" },
+  "devDependencies": { "vitest": "3.2.4", "@vue/test-utils": "2.4.6", "happy-dom": "20.0.0" }
+}
