@@ -44,6 +44,12 @@ public class App {
         @GetMapping("/param-class") String param(@RequestParam @Min(1) int page) { return "saved"; }
     }
 
+    @RestController @Validated
+    static class OldStyleHandled {
+        @GetMapping("/param-class-handled") String param(@RequestParam @Min(1) int page) { return "saved"; }
+        @ExceptionHandler(ConstraintViolationException.class) @ResponseStatus(org.springframework.http.HttpStatus.BAD_REQUEST) String bad() { return "bad"; }
+    }
+
     @Service @Validated
     static class Orders {
         public String save(@Valid Customer c) { return "saved"; }
@@ -80,6 +86,7 @@ public class App {
         call("@Validated(Create, Default), the same", "/group-default", "{\"name\":\"\",\"type\":\"a\"}");
         call("?page=0 with @Min(1), nothing on the class", "/param?page=0", null);
         call("?page=0 with @Min(1), @Validated on the class", "/param-class?page=0", null);
+        call("the same, the exception is handled", "/param-class-handled?page=0", null);
         call("service with @Validated, called from outside", "/service", blank);
         call("service with @Validated, called by itself", "/service-self", blank);
 

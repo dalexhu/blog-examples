@@ -1,7 +1,8 @@
 # One row per parameter
 
 Stores the same 50,000 devices with one row per parameter, one column per parameter and
-one JSON column, and counts the rows that each query reads.
+one JSON column, and counts the reads of each query (the sum of the `Handler_read_*`
+counters, temporary tables included). It also checks that all queries find the same devices.
 
 ## Requirements
 
@@ -21,7 +22,22 @@ Docker, about 1.5 GB of free memory, and bash on your computer.
     one row per parameter, view over everything       550,040
     one row per parameter, find the 20 first          525
     one column per parameter                          42
-    == rows read to find: temperature above 99 and status = fault
+    == status = fault and temperature above 95: what is found
+    one row per parameter, view over everything       20 devices, 7a4dc3184825
+    one row per parameter, joined, index on value     20 devices, 7a4dc3184825
+    one column per parameter, index                   20 devices, 7a4dc3184825
+    JSON, index on two expressions                    20 devices, 7a4dc3184825
+       and the rows read for it
+    one row per parameter, view over everything       500,044
+    one row per parameter, joined, index on value     1,022
+    one column per parameter, index                   42
+    JSON, index on two expressions                    42
+    == status = fault and temperature above 99: what is found
+    one row per parameter, view over everything       0 devices, -
+    one row per parameter, joined, index on value     0 devices, -
+    one column per parameter, index                   0 devices, -
+    JSON, index on two expressions                    0 devices, -
+       and the rows read for it
     one row per parameter, view over everything       500,004
     one row per parameter, joined, index on value     1,002
     one column per parameter, index                   2

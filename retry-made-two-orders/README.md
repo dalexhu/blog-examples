@@ -18,14 +18,20 @@ Docker, and access to the npm registry.
     no protection                                 2 orders  201 {"id":2}
     a key, but a new one for each attempt         2 orders  201 {"id":2}
     the same key for each attempt                 1 order   201 {"id":1}
+    a 500 after the commit, the same key          1 order   201 {"id":1}
     == the same request arrives twice at the same moment
     look for the key first, then insert           2 orders  201 {"id":1} and 201 {"id":2}
     unique key                                    1 order   201 {"id":1} and 201 {"id":1}
+    unique key, but 0 rows inserted is ignored    2 orders  201 {"id":1} and 201 {"id":2}
+    the first takes long, the second waits 200 ms 1 order   409 {"code":"REQUEST_IN_PROGRESS"}, later 201 {"id":1}
     == the server crashes halfway, the client tries again
     key stored first, on its own                  0 orders  200 {"message":"already done"}
     key and order in one transaction              1 order   201 {"id":1}
     == the same key for a different order
     second request                                1 order   422 {"message":"this key was used for something else"}
+    == the same key from another user
+    key alone is unique                           1 order   bob gets 201 {"id":1}
+    user, operation and key are unique            2 orders  bob gets 201 {"id":2}
 
 ## Clean up
 

@@ -27,6 +27,7 @@ Docker, and access to Maven Central. The first run downloads the libraries.
     @Validated(Create, Default), the same               400
     ?page=0 with @Min(1), nothing on the class          400
     ?page=0 with @Min(1), @Validated on the class       500
+    the same, the exception is handled                  400
     service with @Validated, called from outside        500
     service with @Validated, called by itself           200 saved
     == which values pass?

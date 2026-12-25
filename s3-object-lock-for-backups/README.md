@@ -2,7 +2,9 @@
 
 Shows what S3 Object Lock (write once, read many) stops and what it does not:
 
-- an upload identity that can write, but not read, delete or shorten a retention
+- an upload identity that can write, but not list, read, delete or choose a retention
+- if a tool has to list, a permission for one prefix only
+- another identity that can extend a retention, but not upload or shorten
 - a DELETE without a version id only adds a delete marker; the locked version stays
 - GOVERNANCE can be bypassed by an identity with the right permission, COMPLIANCE cannot
 - a retention can be extended, not shortened; a legal hold has no end date

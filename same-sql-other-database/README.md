@@ -38,6 +38,13 @@ Docker, about 1 GB of free memory, and bash on your computer.
     == rows copied with their ids, then a new one
     insert without an id                      3                                 ERROR:  duplicate key value violates unique constraint "orders_pkey"
     after setval()                                                              3
+    == setval() when the table is not simply full of copied rows
+    simple: empty table                                                         next id 1
+    simple: rows 1 and 2 copied                                                 next id 3
+    simple: 100 used, rows 1 and 2 left                                         next id 3
+    careful: empty table                                                        next id 1
+    careful: rows 1 and 2 copied                                                next id 3
+    careful: 100 used, rows 1 and 2 left                                        next id 101
     == PostgreSQL told to ignore case
     name = 'ann'                                                                Ann
     insert 'ANN'                                                                ERROR:  duplicate key value violates unique constraint "people_name_ke

@@ -18,7 +18,7 @@ docker run -d --name $SERVER --network $NET -v "$PWD/s3.json:/etc/s3.json:ro" "$
   server -dir=/data -s3 -s3.config=/etc/s3.json >/dev/null || exit 1
 docker run -d --name $CLI --network $NET --entrypoint sleep "$CLI_IMAGE" 600 >/dev/null || exit 1
 
-as() { # as <admin|writer> <s3api arguments...>
+as() { # as <admin|writer|lister|keeper> <s3api arguments...>
   local who=$1; shift
   docker exec -e AWS_ACCESS_KEY_ID="demo-$who" -e AWS_SECRET_ACCESS_KEY="demo-$who-not-a-real-secret" \
     -e AWS_DEFAULT_REGION=us-east-1 -e AWS_MAX_ATTEMPTS=1 $CLI \
@@ -52,11 +52,20 @@ out=$(as admin put-bucket-versioning --bucket $B --versioning-configuration Stat
 echo "== The writer uploads, without naming a retention"
 V=$(as writer put-object --bucket $B --key full/a.age --body /tmp/f --checksum-algorithm SHA256 --query VersionId)
 echo "      retention: $(as admin get-object-retention --bucket $B --key full/a.age --version-id "$V" --query Retention.Mode)"
+check denied "writer lists the bucket" writer list-objects-v2 --bucket $B
+check denied "writer chooses a retention of its own" writer put-object --bucket $B --key full/x.age --body /tmp/f \
+  --checksum-algorithm SHA256 --object-lock-mode GOVERNANCE --object-lock-retain-until-date "$(in_seconds 60)"
 check denied "writer reads it back" writer get-object --bucket $B --key full/a.age /tmp/out
 check denied "writer deletes the version" writer delete-object --bucket $B --key full/a.age --version-id "$V"
 check denied "writer shortens the retention" writer put-object-retention --bucket $B --key full/a.age --version-id "$V" \
   --retention "Mode=GOVERNANCE,RetainUntilDate=$(in_seconds 60)"
 check denied "writer deletes without a version" writer delete-object --bucket $B --key full/a.age
+
+echo "== If the backup tool has to list: only below one prefix"
+check ok "lister uploads" lister put-object --bucket $B --key host-a/a.age --body /tmp/f --checksum-algorithm SHA256
+check ok "lister lists host-a/" lister list-objects-v2 --bucket $B --prefix host-a/
+check denied "lister lists full/" lister list-objects-v2 --bucket $B --prefix full/
+check denied "lister lists the whole bucket" lister list-objects-v2 --bucket $B
 
 echo "== GOVERNANCE, as the administrator"
 check denied "delete the version" admin delete-object --bucket $B --key full/a.age --version-id "$V"
@@ -72,14 +81,17 @@ check ok "delete the version with the governance bypass" admin delete-object --b
   --version-id "$V" --bypass-governance-retention
 
 echo "== COMPLIANCE, as the administrator"
-V=$(put writer full/b.age COMPLIANCE "$(in_seconds 25)")
+V=$(put admin full/b.age COMPLIANCE "$(in_seconds 25)")
 check denied "delete the version with the governance bypass" admin delete-object --bucket $B --key full/b.age \
   --version-id "$V" --bypass-governance-retention
 check denied "shorten the retention" admin put-object-retention --bucket $B --key full/b.age --version-id "$V" \
   --retention "Mode=COMPLIANCE,RetainUntilDate=$(in_seconds 5)" --bypass-governance-retention
 check denied "change it to GOVERNANCE" admin put-object-retention --bucket $B --key full/b.age --version-id "$V" \
   --retention "Mode=GOVERNANCE,RetainUntilDate=$(in_seconds 60)" --bypass-governance-retention
-check ok "writer extends it" writer put-object-retention --bucket $B --key full/b.age --version-id "$V" \
+check denied "keeper uploads" keeper put-object --bucket $B --key full/k.age --body /tmp/f --checksum-algorithm SHA256
+check denied "keeper shortens the retention" keeper put-object-retention --bucket $B --key full/b.age --version-id "$V" \
+  --retention "Mode=COMPLIANCE,RetainUntilDate=$(in_seconds 5)"
+check ok "keeper extends it" keeper put-object-retention --bucket $B --key full/b.age --version-id "$V" \
   --retention "Mode=COMPLIANCE,RetainUntilDate=$(in_seconds 30)"
 check ok "overwrite the same key (adds a version)" writer put-object --bucket $B --key full/b.age --body /tmp/f \
   --checksum-algorithm SHA256

@@ -1,7 +1,8 @@
 # A stored object after an upgrade
 
 Compiles two versions of the same class, writes an object with one and reads it with the
-other, with Java serialization and with JSON.
+other, with Java serialization and with JSON. Then two versions share one Redis, and one of
+them changes the data.
 
 ## Requirements
 
@@ -39,7 +40,16 @@ Docker, and access to Maven Central. The first run downloads the libraries.
     == fields that should not be stored
     JSON                                        {"a":"secret"}
     Java serialization                          transient=null, @JsonIgnore=secret
+    == two versions run at the same time, one of them changes the row
+    v4 deletes its own key, v3 reads                    old
+    v3 deletes its own key, v4 reads                    old
+    v4 deletes the keys of all versions, v3 reads       nothing, asks the database
+    v3 deletes the keys of all versions, v4 reads       nothing, asks the database
+    == v4 runs alone, changes the row, and is rolled back to v3
+    v3 had been taken off the list                      old
+    v3 was still on the list                            nothing, asks the database
 
 ## Clean up
 
-The container is removed when the script ends. The image `maven:3.9-eclipse-temurin-21` stays.
+The containers are removed when the script ends. The images `maven:3.9-eclipse-temurin-21` and
+`redis:7-alpine` stay.
