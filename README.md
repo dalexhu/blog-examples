@@ -66,6 +66,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [rules-that-never-ran](rules-that-never-ran/) | [The Tests Passed, and the Validation Rule Never Ran](https://alexhu.dev/posts/rules-that-never-ran/) |
 | [lost-update](lost-update/) | [It Was in a Transaction, and One Sale Still Went Missing](https://alexhu.dev/posts/lost-update/) |
 | [set-e-surprises](set-e-surprises/) | [set -e Stops When It Shouldn't, and Carries On When It Should Stop](https://alexhu.dev/posts/set-e-surprises/) |
+| [docker-stop-ten-seconds](docker-stop-ten-seconds/) | [docker stop Always Takes Ten Seconds](https://alexhu.dev/posts/docker-stop-ten-seconds/) |
+| [index-not-used](index-not-used/) | [There Is an Index, and It Still Reads the Whole Table](https://alexhu.dev/posts/index-not-used/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
