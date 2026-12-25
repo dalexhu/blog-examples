@@ -92,6 +92,9 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [one-row-per-parameter](one-row-per-parameter/) | [One Row per Parameter: Easy to Store, and Then?](https://alexhu.dev/posts/one-row-per-parameter/) |
 | [specs-before-code](specs-before-code/) | [Specs First, Then Code: Most of a Year with OpenSpec](https://alexhu.dev/posts/specs-before-code/) |
 | [frontend-backend-contract](frontend-backend-contract/) | [Testing Across Frontend and Backend (1): Both Sides Pass, the Page Says NaN](https://alexhu.dev/posts/testing-1-who-tests-what/) |
+| [unit-test-layers](unit-test-layers/) | [Testing Across Frontend and Backend (2): Three Layers of Unit Tests, Each Minding Its Own Business](https://alexhu.dev/posts/testing-2-unit-test-layers/) |
+| [architecture-tests-that-check](architecture-tests-that-check/) | [Testing Across Frontend and Backend (3): The Boundary Test Was Always Green, Because It Checked Nothing](https://alexhu.dev/posts/testing-3-module-boundaries/) |
+| [who-was-on-the-server](who-was-on-the-server/) | [Who Was on This Server Last Night? What JumpServer Solves for a Small Team](https://alexhu.dev/posts/jumpserver-for-a-small-team/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
