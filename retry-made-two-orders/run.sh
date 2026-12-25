@@ -1,0 +1,12 @@
+#!/bin/sh
+# A request is retried. How many orders are there? Needs only Docker.
+set -eu
+cd "$(dirname "$0")"
+name=retry-demo-$$
+trap 'docker rm -fv "$name" >/dev/null 2>&1 || true; docker network rm "$name" >/dev/null 2>&1 || true' EXIT
+docker network create "$name" >/dev/null
+docker run -d --name "$name" --network "$name" --network-alias db -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine >/dev/null
+docker run --rm --network "$name" -v "$PWD:/src:ro" -w /work node:24-alpine sh -euc '
+  cp /src/demo.mjs /src/package.json .
+  npm install --silent --no-audit --no-fund
+  node demo.mjs'

@@ -74,6 +74,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [logged-out-token-still-works](logged-out-token-still-works/) | [Logged Out, and the Token Still Works](https://alexhu.dev/posts/logged-out-token-still-works/) |
 | [ssh-cancelled-still-running](ssh-cancelled-still-running/) | [You Cancelled the SSH Command, and the Server Is Still Running It](https://alexhu.dev/posts/ssh-cancelled-still-running/) |
 | [alter-table-waits](alter-table-waits/) | [Just Adding a Column, and Nobody Can Read the Table](https://alexhu.dev/posts/alter-table-waits/) |
+| [retry-made-two-orders](retry-made-two-orders/) | [One Retry After a Timeout, and Now There Are Two Orders](https://alexhu.dev/posts/retry-made-two-orders/) |
+| [secret-in-an-image-layer](secret-in-an-image-layer/) | [The Secret Is Deleted, but It's Still in the Image](https://alexhu.dev/posts/secret-in-an-image-layer/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
