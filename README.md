@@ -70,6 +70,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [index-not-used](index-not-used/) | [There Is an Index, and It Still Reads the Whole Table](https://alexhu.dev/posts/index-not-used/) |
 | [averages-hide-slow-requests](averages-hide-slow-requests/) | [150 ms on Average, and Users Are Waiting Five Seconds](https://alexhu.dev/posts/averages-hide-slow-requests/) |
 | [disk-full-no-files](disk-full-no-files/) | [The Disk Is Full, and You Can't Find What Fills It](https://alexhu.dev/posts/disk-full-no-files/) |
+| [revert-a-merge](revert-a-merge/) | [You Reverted a Merge, and Now It Won't Merge Again](https://alexhu.dev/posts/revert-a-merge/) |
+| [logged-out-token-still-works](logged-out-token-still-works/) | [Logged Out, and the Token Still Works](https://alexhu.dev/posts/logged-out-token-still-works/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
