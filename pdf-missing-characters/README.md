@@ -1,17 +1,17 @@
-# Characters that vanish from a PDF without an error
+# Emoji that vanish from a PDF without an error
 
-JasperReports writes one line with Chinese, Polish and French characters to a
+JasperReports writes one line with emoji, French and Polish characters to a
 PDF. `pdftotext` then reads back what is really in the file.
 
-- without a font, the characters outside a Western European encoding are gone
-- installing a font and naming it in the report changes nothing
-- a font extension (`fonts/`) puts the font into the PDF
-- a font set fills the gaps of one font with another
+- without a font, emoji and other characters outside a Western European encoding are gone
+- a color emoji font on the system doesn't help, and named in the report it loses the whole line
+- the same color font in a font extension makes the export fail
+- a font set of DejaVu Sans and the black outline font Noto Emoji keeps every character
 - `CanDisplay.java` asks a font file which characters it doesn't have
 
 ## Requirements
 
-Docker, and access to Maven Central and the Alpine packages.
+Docker, and access to Maven Central, the Alpine packages and the npm registry.
 
 ## Run
 
@@ -21,18 +21,18 @@ It takes about a minute the first time.
 
 ## Expected output
 
-    text: Order 订单 42, café, Łódź, €5
+    text: ✅ Done ⚠ Check 🔥 Hot, café, Łódź, €5
     == no font chosen
       exported without an error
-      in the PDF: Order 42, café, ód, €5
+      in the PDF: Done Check Hot, café, ód, €5
       font: Helvetica, embedded: no
     ...
-    == font set: Latin first, then Chinese
+    == font set: Latin first, then black outline emoji
       exported without an error
-      in the PDF: Order 订单 42, café, Łódź, €5
+      in the PDF: ✅ Done ⚠ Check 🔥 Hot, café, Łódź, €5
 
-The fonts, DejaVu and Droid Sans Fallback, come from Alpine packages and aren't
-part of this repository.
+The fonts aren't part of this repository. DejaVu and Noto Color Emoji come from
+Alpine packages, Noto Emoji from the npm package `@expo-google-fonts/noto-emoji`.
 
 ## Clean up
 

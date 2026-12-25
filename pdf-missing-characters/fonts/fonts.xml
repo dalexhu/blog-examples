@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fontFamilies>
-  <fontFamily name="Chinese">
-    <normal>DroidSansFallback.ttf</normal>
+  <fontFamily name="Latin">
+    <normal>DejaVuSans.ttf</normal>
     <pdfEncoding>Identity-H</pdfEncoding>
     <pdfEmbedded>true</pdfEmbedded>
   </fontFamily>
-  <fontFamily name="Latin">
-    <normal>DejaVuSans.ttf</normal>
+  <fontFamily name="Emoji">
+    <normal>NotoEmoji.ttf</normal>
+    <pdfEncoding>Identity-H</pdfEncoding>
+    <pdfEmbedded>true</pdfEmbedded>
+  </fontFamily>
+  <!-- A color font, to show that the export refuses it. -->
+  <fontFamily name="ColorEmoji">
+    <normal>NotoColorEmoji.ttf</normal>
     <pdfEncoding>Identity-H</pdfEncoding>
     <pdfEmbedded>true</pdfEmbedded>
   </fontFamily>
   <!-- Each character comes from the first family that has it. -->
   <fontSet name="Report">
     <family familyName="Latin" primary="true"/>
-    <family familyName="Chinese"/>
+    <family familyName="Emoji"/>
   </fontSet>
 </fontFamilies>
