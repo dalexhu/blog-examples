@@ -2,7 +2,8 @@
 
 One function that prices an order gets four small requests: a member discount, a
 review for large card payments, a coupon, and shipping abroad. `tangled.py` keeps
-every version. `tidy.py` has the same rules with one function each.
+every version. `tidy.py` has the same rules with one function each. `principles.py`
+tries the five SOLID principles on them.
 
 It shows that:
 
@@ -10,6 +11,11 @@ It shows that:
 - splitting it does not remove complexity: the sum goes up, the largest part goes down
 - both versions pass one test per rule, yet they disagree on some orders, because
   the review in the tangled version runs before the coupon and the shipping
+- discounts in a list can grow without edits, but their order is a business decision,
+  and every entry has to keep the same promise
+- a carrier's reply read inside the rule gives a wrong total without an error, and
+  breaks when the carrier changes; a small translator per carrier avoids both
+- a report that depends on a wide interface needs a fake for methods it never calls
 
 ## Requirements
 
@@ -43,6 +49,21 @@ It takes a few seconds once the image is there.
        1100 card+coupon: pays 1000, tangled says REVIEW, tidy says NEW
        1100 member+card+abroad: pays 1020, tangled says NEW, tidy says REVIEW
        1100 member+card+coupon+abroad: pays 1020, tangled says NEW, tidy says REVIEW
+    == open/closed: discounts in a list
+       same amount as tidy.py in 800 of 800 orders
+       member in a festival, 500: festival last 450, festival first 400
+    == Liskov: every discount promises 0 <= result <= amount
+       member: kept
+       coupon: kept
+       festival: kept
+       careless_coupon: broken at [50], result -50
+    == dependency inversion: the carrier changes, the rule does not
+       leaky: A 1030, A without service 999, B KeyError 'fee_cents'
+       translated: A 1030, A without service NoService
+       translated: B 1030, B without service NoService
+    == interface segregation: a fake for a report that only calls find()
+       Store: cannot be created, also needs archive, delete, save
+       Reader: works, total 500
 
 ## Clean up
 
