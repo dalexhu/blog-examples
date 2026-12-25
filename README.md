@@ -76,6 +76,14 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [alter-table-waits](alter-table-waits/) | [Just Adding a Column, and Nobody Can Read the Table](https://alexhu.dev/posts/alter-table-waits/) |
 | [retry-made-two-orders](retry-made-two-orders/) | [One Retry After a Timeout, and Now There Are Two Orders](https://alexhu.dev/posts/retry-made-two-orders/) |
 | [secret-in-an-image-layer](secret-in-an-image-layer/) | [The Secret Is Deleted, but It's Still in the Image](https://alexhu.dev/posts/secret-in-an-image-layer/) |
+| [postgres-index-types](postgres-index-types/) | [Every Column Has an Index, and It Still Reads the Whole Table](https://alexhu.dev/posts/postgres-index-types/) |
+| [varchar-50-or-255](varchar-50-or-255/) | [VARCHAR(50) or VARCHAR(255): What Is the Difference?](https://alexhu.dev/posts/varchar-50-or-255/) |
+| [one-trace-id](one-trace-id/) | [A User Reports an Error. Which Log Lines Are Theirs?](https://alexhu.dev/posts/one-trace-id/) |
+| [hidden-menu-open-api](hidden-menu-open-api/) | [The Menu Is Hidden, but the API Is Open](https://alexhu.dev/posts/hidden-menu-open-api/) |
+| [row-filter-in-every-query](row-filter-in-every-query/) | [A Filter Added to Every Query, and the Ones It Misses](https://alexhu.dev/posts/row-filter-in-every-query/) |
+| [json-type-not-registered](json-type-not-registered/) | [A New Type That Can Be Saved, but Not Read Back](https://alexhu.dev/posts/json-type-not-registered/) |
+| [memory-keeps-growing](memory-keeps-growing/) | [Memory Keeps Growing. Is It a Leak?](https://alexhu.dev/posts/memory-keeps-growing/) |
+| [who-changed-this-field](who-changed-this-field/) | [Who Changed This Field?](https://alexhu.dev/posts/who-changed-this-field/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
