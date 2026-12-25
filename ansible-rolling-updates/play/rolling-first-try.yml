@@ -1,0 +1,85 @@
+# My first version of rolling.yml. After a failure, a repaired server is never put back: see the last two steps.
+- name: Everyone is healthy before one is taken away
+  hosts: web
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: The service answers
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/
+
+- name: Rolling update
+  hosts: web
+  gather_facts: false
+  serial: 1
+  any_errors_fatal: true
+  tasks:
+    - name: What is waiting
+      ansible.builtin.shell: apt-get -qq update && apt-get -s dist-upgrade | grep -c ^Inst || true
+      register: waiting
+      changed_when: false
+      check_mode: false
+
+    - name: Reboot flag from an earlier run
+      ansible.builtin.stat:
+        path: /run/reboot-required
+      register: flag_before
+
+    - name: Update this server
+      when: waiting.stdout | int > 0 or flag_before.stat.exists
+      block:
+        - name: Out of the load balancer
+          ansible.builtin.replace:
+            path: /etc/nginx/nginx.conf
+            regexp: 'server {{ inventory_hostname }}:8080;'
+            replace: 'server {{ inventory_hostname }}:8080 down;'
+          delegate_to: lb
+
+        - name: Load balancer reloaded
+          ansible.builtin.command: nginx -s reload
+          delegate_to: lb
+          changed_when: true
+
+        - name: Requests in progress have finished
+          ansible.builtin.wait_for:
+            port: 8080
+            state: drained
+            active_connection_states: [ESTABLISHED, SYN_RECV]
+            delay: 1
+            timeout: 60
+
+        - name: Every package upgraded
+          ansible.builtin.apt:
+            upgrade: dist
+
+        - name: Does it ask for a reboot?
+          ansible.builtin.stat:
+            path: /run/reboot-required
+          register: flag
+
+        - name: Rebooted
+          ansible.builtin.reboot:
+            reboot_timeout: "{{ reboot_timeout | default(600) }}"
+            reboot_command: "{{ demo_reboot }}"
+            boot_time_command: "{{ demo_boot_id }}"
+          when: flag.stat.exists
+
+        - name: The service answers again
+          ansible.builtin.uri:
+            url: http://127.0.0.1:8080/
+          register: answer
+          until: answer.status == 200
+          retries: 10
+          delay: 1
+
+        - name: Back into the load balancer
+          ansible.builtin.replace:
+            path: /etc/nginx/nginx.conf
+            regexp: 'server {{ inventory_hostname }}:8080 down;'
+            replace: 'server {{ inventory_hostname }}:8080;'
+          delegate_to: lb
+
+        - name: Load balancer reloaded again
+          ansible.builtin.command: nginx -s reload
+          delegate_to: lb
+          changed_when: true

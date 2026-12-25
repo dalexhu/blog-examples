@@ -1,0 +1,15 @@
+# Upgrade and reboot, and nothing else. `batch` is how many servers at a time.
+- name: Upgrade and reboot
+  hosts: web
+  gather_facts: false
+  serial: "{{ batch }}"
+  tasks:
+    - name: Every package upgraded
+      ansible.builtin.apt:
+        upgrade: dist
+        update_cache: true
+
+    - name: Rebooted
+      ansible.builtin.reboot:
+        reboot_command: "{{ demo_reboot }}"
+        boot_time_command: "{{ demo_boot_id }}"

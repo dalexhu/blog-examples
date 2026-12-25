@@ -1,0 +1,15 @@
+web:
+  hosts:
+    web1:
+    web2:
+    web3:
+balancer:
+  hosts:
+    lb:
+all:
+  vars:
+    ansible_user: root
+    # A container can't reboot, so ending its first process stands in for it.
+    # On real servers, leave these two out.
+    demo_reboot: /usr/bin/kill 1
+    demo_boot_id: cat /run/boot-id
