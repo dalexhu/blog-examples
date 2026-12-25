@@ -60,6 +60,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [design-patterns/requests](design-patterns/requests/) | [Pass It On, Queue It, Undo It: Chain, Command and Memento](https://alexhu.dev/posts/design-patterns-requests/) |
 | [design-patterns/events](design-patterns/events/) | [Something Changed, Who Needs to Know? Observer and Mediator](https://alexhu.dev/posts/design-patterns-events/) |
 | [design-patterns/trees](design-patterns/trees/) | [One Tree, Several Ways Through It: The Last Five Patterns](https://alexhu.dev/posts/design-patterns-trees/) |
+| [numbers-in-the-browser](numbers-in-the-browser/) | [The Number Was Right Until It Reached the Browser](https://alexhu.dev/posts/numbers-in-the-browser/) |
+| [list-keys](list-keys/) | [Delete the First Row, and the Notes Belong to the Wrong People](https://alexhu.dev/posts/list-keys/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
