@@ -14,6 +14,10 @@ scan() { # label, more settings
       "$SONAR_HOST_URL/api/measures/component_tree?component=api&metricKeys=coverage&qualifiers=FIL" |
       grep -oE "\"path\":\"$module/src/main[^}]*\"value\":\"[0-9.]+" | sed -E "s/.*:\"/        coverage of $module: /; s/$/ %/"
   done
+  curl -s -H "Authorization: Bearer $SONAR_TOKEN" "$SONAR_HOST_URL/api/measures/component?component=api&metricKeys=lines_to_cover" |
+    grep -oE '"value":"[0-9]+' | sed 's/.*"/        lines to cover: /'
 }
 scan 'one report per module, as JaCoCo does it'
-scan 'one report for all modules' "-Dsonar.coverage.jacoco.aggregateXmlReportPaths=$PWD/app/target/site/jacoco-aggregate/jacoco.xml"
+all="-Dsonar.coverage.jacoco.aggregateXmlReportPaths=$PWD/app/target/site/jacoco-aggregate/jacoco.xml"
+scan 'one report for all modules' "$all"
+scan 'the same, and the test files are left out of the scan' "$all" '-Dsonar.test.exclusions=**/*'

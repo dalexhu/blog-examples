@@ -21,9 +21,19 @@ test('forgotten request, no guard', async ({ page }) => {
   await expect(row(page, 'A-1')).toBeVisible()
 })
 strict('forgotten request, with a guard', async ({ page, api }) => {
-  await api({ orders: [{ id: 'A-1', total: 45 }] })
+  await api({ 'GET orders': [{ id: 'A-1', total: 45 }] })
   await page.goto('/')
   await expect(row(page, 'A-1')).toBeVisible()
+})
+strict('only asks for the page', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading')).toBeVisible()
+})
+strict('same address, another method', async ({ page, api }) => {
+  await api({ 'GET notice': { text: '' }, 'GET orders': [{ id: 'A-1', total: 45 }] })
+  await page.goto('/')
+  await expect(row(page, 'A-1')).toBeVisible()
+  await page.evaluate(() => fetch('/api/orders', { method: 'POST' }).catch(() => {}))
 })
 
 test('waiting half a second', async ({ page }) => {

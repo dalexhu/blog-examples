@@ -27,6 +27,8 @@ RED is expected wherever the demo breaks something on purpose.
     == a request the test forgot
        forgotten request, no guard                    green
        forgotten request, with a guard                RED
+       only asks for the page                         RED
+       same address, another method                   RED
     == the list takes 1.5 seconds
        waiting half a second                          RED
        waiting for the row                            green
@@ -39,6 +41,9 @@ RED is expected wherever the demo breaks something on purpose.
     == a test that fails the first time and passes the second
        --retries=1                                    green
        --retries=1 --fail-on-flaky-tests              RED
+    == the test with the real backend stops before it clicks Cancel
+       cancels an order                               RED
+       still there: nothing
     == two failing tests, and what they leave behind
        cleans up on its last line                     RED
        cleans up in afterEach                         RED

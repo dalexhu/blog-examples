@@ -18,6 +18,7 @@ It takes about a minute. How often the runs in one shared database fail differs 
 
     == one mistake at a time
        no mistake                                     unit: green  real MySQL: green
+       scenarios: {active=3, characterization=1, pending=1}
        a limit is off by one: < instead of <=         unit: green  real MySQL: RED
           01-three-days.yml: unpaid for exactly three days, one reminder
        the check for an earlier reminder is gone      unit: green  real MySQL: RED
@@ -28,12 +29,15 @@ It takes about a minute. How often the runs in one shared database fail differs 
           Unknown column 'o.create_at'
     == green, although nothing was checked
        empty folder, with a guard:       RED
+       all of them pending, with a guard: RED
+       a status with a typing mistake:   RED
        empty folder, no guard:           green
+       all of them pending, no guard:    green
        a key written twice, with a guard: RED
        a key written twice, no guard:     green
     == two runs at the same time, on one MySQL server
        a database for each run: 0 of 3 attempts failed
-       one shared database    : 1 of 3 attempts failed
+       one shared database    : 2 of 3 attempts failed
 
 ## Clean up
 

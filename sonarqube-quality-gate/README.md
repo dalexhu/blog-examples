@@ -32,9 +32,15 @@ because both scans run at the same time.
     api: one report per module, as JaCoCo does it
             coverage of core: 0.0 %
             coverage of app: 100.0 %
+            lines to cover: 6
     api: one report for all modules
             coverage of core: 100.0 %
             coverage of app: 100.0 %
+            lines to cover: 5
+    api: the same, and the test files are left out of the scan
+            coverage of core: 100.0 %
+            coverage of app: 100.0 %
+            lines to cover: 5
 
 ## Clean up
 

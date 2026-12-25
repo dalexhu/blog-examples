@@ -32,6 +32,8 @@ lesson 'gone, checked after the list is there'
 echo "== a request the test forgot"
 lesson 'forgotten request, no guard'
 lesson 'forgotten request, with a guard'
+lesson 'only asks for the page'
+lesson 'same address, another method'
 
 echo "== the list takes 1.5 seconds"
 serve SLOW=1500
@@ -54,7 +56,11 @@ echo "== a test that fails the first time and passes the second"
 printf '   %-46s %s\n' '--retries=1' "$(pw --project=lessons -g 'fails the first time' --retries=1)"
 printf '   %-46s %s\n' '--retries=1 --fail-on-flaky-tests' "$(pw --project=lessons -g 'fails the first time' --retries=1 --fail-on-flaky-tests)"
 
+left() { node -e "fetch('http://localhost:8080/api/orders').then(r => r.json()).then(l => console.log('   still there: ' + (l.map(o => o.id).filter(i => i.startsWith('E2E')).join() || 'nothing')))"; }
+echo "== the test with the real backend stops before it clicks Cancel"
+sed "s/^  await row.getByRole/  expect('something').toBe('wrong')\n&/" tests/orders.live.spec.ts > tests/stops.live.spec.ts
+printf '   %-46s %s\n' 'cancels an order' "$(pw --project=live stops)"; left
 echo "== two failing tests, and what they leave behind"
 lesson 'cleans up on its last line'
 lesson 'cleans up in afterEach'
-node -e "fetch('http://localhost:8080/api/orders').then(r => r.json()).then(l => console.log('   still there: ' + l.map(o => o.id).filter(i => i.startsWith('E2E'))))"
+left

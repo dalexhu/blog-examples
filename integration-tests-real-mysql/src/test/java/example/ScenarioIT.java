@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -21,6 +22,7 @@ import org.yaml.snakeyaml.Yaml;
 /** Runs every file in scenarios/: real code, real SQL, real MySQL. */
 class ScenarioIT {
     static final LocalDateTime NOW = LocalDateTime.parse("2025-09-12T09:00");
+    static final List<String> STATUSES = List.of("active", "pending", "characterization");
     static RunDatabase database;
 
     @BeforeAll
@@ -39,17 +41,32 @@ class ScenarioIT {
         try (Stream<Path> found = Files.list(Path.of(System.getProperty("scenarios", "src/test/resources/scenarios")))) {
             files = found.filter(f -> f.toString().endsWith(".yml")).sorted().toList();
         }
-        if (files.isEmpty()) throw new IllegalStateException("no scenarios found"); // guard
-        return files.stream().map(f -> DynamicTest.dynamicTest(f.getFileName().toString(), () -> run(f))).toList();
+        var tests = new ArrayList<DynamicTest>();
+        var counts = new TreeMap<String, Integer>();
+        for (Path file : files) {
+            Map<String, Object> scenario = load(file);
+            String status = scenario.getOrDefault("status", "active").toString();
+            if (!STATUSES.contains(status)) throw new IllegalStateException(file + ": unknown status " + status);
+            if (!status.equals("active") && !scenario.containsKey("reason")) throw new IllegalStateException(file + ": no reason");
+            counts.merge(status, 1, Integer::sum);
+            tests.add(DynamicTest.dynamicTest(status + " " + file.getFileName(), () -> {
+                assumeFalse(status.equals("pending"), () -> "pending: " + scenario.get("reason"));
+                run(file, scenario);
+            }));
+        }
+        System.out.println("scenarios: " + counts);
+        if (!counts.containsKey("active")) throw new IllegalStateException("no active scenario found"); // guard
+        return tests;
+    }
+
+    static Map<String, Object> load(Path file) throws Exception {
+        var options = new LoaderOptions();
+        options.setAllowDuplicateKeys(false); // guard
+        return new Yaml(options).load(Files.readString(file));
     }
 
     @SuppressWarnings("unchecked")
-    void run(Path file) throws Exception {
-        var options = new LoaderOptions();
-        options.setAllowDuplicateKeys(false); // guard
-        Map<String, Object> scenario = new Yaml(options).load(Files.readString(file));
-        assumeFalse(scenario.getOrDefault("status", "active").toString().startsWith("pending"), "pending");
-
+    void run(Path file, Map<String, Object> scenario) throws Exception {
         var db = database.connection();
         try (var statement = db.createStatement()) {
             statement.execute("DELETE FROM reminders");

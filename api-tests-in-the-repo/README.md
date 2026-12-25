@@ -28,6 +28,10 @@ RED is expected wherever the demo breaks something on purpose.
        a wrong variable name, only status 200       green  2 requests
        the same, and the body is checked            RED    2 requests
        the filter only in params:query              RED    2 requests
+    == /history answers with the order itself, because of a mistake in the API
+       only status and code                         green  2 requests
+       the events are checked too                   RED    2 requests
+       the same, after the mistake is fixed         green  2 requests
     == a write test stops half-way
        the steps after it still run                 RED    6 requests
        orders in the system: 1
@@ -38,6 +42,7 @@ RED is expected wherever the demo breaks something on purpose.
        lines with the token in environments/local.bru: 1
     == coverage
        6 endpoints, without a request: GET /orders/{id}/history
+       with --strict: RED
 
 ## Clean up
 

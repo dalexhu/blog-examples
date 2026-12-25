@@ -14,6 +14,7 @@ import example.shop.shipping.UsesTheClass;
 import example.shop.shipping.UsesTheClassToo;
 import example.shop.shipping.UsesTheConstant;
 import example.shop.shipping.UsesTheName;
+import example.shop.shipping.UsesTheRuntimeConstant;
 import example.shop.shipping.UsesTheSql;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -50,10 +51,11 @@ public class Check {
         String table = "example.shop.orders.OrderTable";
         ArchRule good = rule("..shipping..", table);
 
-        System.out.println("== four ways around the rule");
+        System.out.println("== ways to break the rule");
         run("nothing wrong", good, code());
         run("uses the class", good, code(UsesTheClass.class));
-        run("uses a constant of the class", good, code(UsesTheConstant.class));
+        run("uses a compile-time constant of the class", good, code(UsesTheConstant.class));
+        run("uses a static final set at run time", good, code(UsesTheRuntimeConstant.class));
         run("names the table in SQL", good, code(UsesTheSql.class));
         run("loads the class by name", good, code(UsesTheName.class));
 

@@ -1,7 +1,11 @@
 import { test, expect } from '@playwright/test'
 
+let id: string
+test.beforeEach(() => { id = `E2E-${Date.now()}` })
+// Cleans up whatever happens above. Only this test's own order; if it is gone already, nothing happens.
+test.afterEach(async ({ request }) => { await request.post(`/api/orders/${id}/cancel`) })
+
 test('cancels an order', async ({ page, request }) => {
-  const id = `E2E-${Date.now()}`
   await request.post('/api/orders', { data: { id, total: 7 } })
   await page.goto('/')
   const row = page.getByRole('listitem').filter({ hasText: id })

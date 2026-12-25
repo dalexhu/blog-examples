@@ -24,6 +24,7 @@ mvn -q -B surefire:test -Dtest=ReminderJobTest > /tmp/log 2>&1 || { tail -30 /tm
 
 echo "== one mistake at a time"
 round 'no mistake'
+grep -m1 'scenarios: ' /tmp/log | sed 's/^/   /'
 sed -i 's/created_at <= ?/created_at < ?/' $store;                 round 'a limit is off by one: < instead of <='
 sed -i '/NOT EXISTS/d' $store;                                     round 'the check for an earlier reminder is gone'
 sed -i "s/o.status = 'UNPAID'/o.status <> 'PAID'/" $store;         round 'cancelled orders are not left out'
@@ -32,9 +33,14 @@ sed -i 's/o.created_at/o.create_at/' $store;                       round 'a typi
 echo "== green, although nothing was checked"
 mkdir /tmp/empty
 build; t -Dtest=ScenarioIT -Dscenarios=/tmp/empty && i=0 || i=1;   echo "   empty folder, with a guard:       $(result $i)"
-sed -i '/no scenarios found/d' $it
+mkdir /tmp/pending /tmp/typo
+cp src/test/resources/scenarios/04* /tmp/pending; cp src/test/resources/scenarios/0* /tmp/typo; sed -i 's/^status: pending/status: pendign/' /tmp/typo/04*
+t -Dtest=ScenarioIT -Dscenarios=/tmp/pending && i=0 || i=1; echo "   all of them pending, with a guard: $(result $i)"
+t -Dtest=ScenarioIT -Dscenarios=/tmp/typo && i=0 || i=1;    echo "   a status with a typing mistake:   $(result $i)"
+sed -i '/no active scenario/d' $it
 build; t -Dtest=ScenarioIT -Dscenarios=/tmp/empty -Dsurefire.failIfNoSpecifiedTests=false && i=0 || i=1
-echo "   empty folder, no guard:           $(result $i)"; back
+echo "   empty folder, no guard:           $(result $i)"
+t -Dtest=ScenarioIT -Dscenarios=/tmp/pending && i=0 || i=1; echo "   all of them pending, no guard:    $(result $i)"; back
 printf '  reminders: [A-9]\n  reminders: [A-1]\n' > /tmp/two
 mkdir /tmp/dup; { sed '/reminders:/d' src/test/resources/scenarios/01-three-days.yml; cat /tmp/two; } > /tmp/dup/01.yml
 build; t -Dtest=ScenarioIT -Dscenarios=/tmp/dup && i=0 || i=1;     echo "   a key written twice, with a guard: $(result $i)"

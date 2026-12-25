@@ -3,7 +3,7 @@
 set -eu
 cp -r /src /w; cd /w
 npm install -g --silent --no-audit --no-fund @usebruno/cli@4.4.0 > /dev/null 2>&1
-node api.mjs & trap 'kill %1' EXIT
+node api.mjs & LOOSE=1 PORT=8081 node api.mjs & trap 'kill %1 %2' EXIT
 cd bruno
 sleep 1
 
@@ -30,6 +30,13 @@ sed '/^  url/s/{{orderId}}/{{ordreId}}/' $get > orders/x.bru
 run 'the same, and the body is checked' _auth orders/x.bru
 sed 's/?status=OPEN//' orders/list-orders.bru > orders/x.bru; printf '\nparams:query {\n  status: OPEN\n}\n' >> orders/x.bru
 run 'the filter only in params:query' _auth orders/x.bru
+
+echo "== /history answers with the order itself, because of a mistake in the API"
+sed '/^  url/s#}}$#}}/history#; /results.id/d' $get > orders/x.bru
+run 'only status and code' _auth orders/x.bru --env-var baseUrl=http://localhost:8081
+sed -i 's/^  res.body.code: eq 0/&\n  res.body.results[0].order: eq A-1\n  res.body.results[0].type: eq CREATED\n  res.body.results[1].type: eq PACKED/' orders/x.bru
+run 'the events are checked too' _auth orders/x.bru --env-var baseUrl=http://localhost:8081
+run 'the same, after the mistake is fixed' _auth orders/x.bru
 rm orders/x.bru
 
 echo "== a write test stops half-way"
@@ -44,3 +51,4 @@ echo "   lines with the token in environments/local.bru: $(grep -c 'secret-token
 
 echo "== coverage"
 cd ..; node coverage.mjs
+if node coverage.mjs --strict > /dev/null; then r=green; else r=RED; fi; echo "   with --strict: $r"

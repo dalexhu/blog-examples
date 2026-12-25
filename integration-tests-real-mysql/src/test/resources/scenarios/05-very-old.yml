@@ -1,0 +1,8 @@
+name: a very old order still gets a reminder
+status: characterization
+reason: this is what the code does today, nobody has decided whether it should
+given:
+  A-1: { status: UNPAID, created: now-900d }
+run: [now]
+then:
+  reminders: [A-1]
