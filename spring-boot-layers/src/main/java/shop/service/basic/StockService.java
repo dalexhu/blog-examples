@@ -16,6 +16,9 @@ public class StockService {
 
     @Transactional
     public void take(long itemId, int n) {
+        if (n < 1) { // taking -3 would add 3, and "qty >= -3" is always true
+            throw new IllegalArgumentException("at least 1");
+        }
         if (stock.subtractIfEnough(itemId, n) == 0) {
             throw new IllegalStateException("not enough stock");
         }

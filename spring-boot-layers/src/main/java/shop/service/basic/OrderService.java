@@ -17,6 +17,9 @@ public class OrderService {
 
     @Transactional
     public void create(long customerId, long itemId, int qty) {
+        if (qty < 1) {
+            throw new IllegalArgumentException("at least 1");
+        }
         if (qty > 10) {
             throw new IllegalArgumentException("at most 10 per order");
         }

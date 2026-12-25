@@ -20,6 +20,6 @@ public class CustomerService {
     }
 
     public List<Customer> findAll(List<Long> ids) {
-        return customers.findAll(ids);
+        return ids.isEmpty() ? List.of() : customers.findAll(ids); // "IN ()" is not valid SQL
     }
 }
