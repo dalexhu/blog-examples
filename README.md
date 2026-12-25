@@ -64,6 +64,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [list-keys](list-keys/) | [Delete the First Row, and the Notes Belong to the Wrong People](https://alexhu.dev/posts/list-keys/) |
 | [save-every-section](save-every-section/) | [It Said Saved, but Half of It Was Missing](https://alexhu.dev/posts/save-every-section/) |
 | [rules-that-never-ran](rules-that-never-ran/) | [The Tests Passed, and the Validation Rule Never Ran](https://alexhu.dev/posts/rules-that-never-ran/) |
+| [lost-update](lost-update/) | [It Was in a Transaction, and One Sale Still Went Missing](https://alexhu.dev/posts/lost-update/) |
+| [set-e-surprises](set-e-surprises/) | [set -e Stops When It Shouldn't, and Carries On When It Should Stop](https://alexhu.dev/posts/set-e-surprises/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
