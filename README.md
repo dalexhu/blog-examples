@@ -90,6 +90,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [cached-object-after-an-upgrade](cached-object-after-an-upgrade/) | [One New Field, and Nothing in the Cache Can Be Read](https://alexhu.dev/posts/cached-object-after-an-upgrade/) |
 | [same-sql-other-database](same-sql-other-database/) | [The Same SQL Gives a Different Answer in PostgreSQL](https://alexhu.dev/posts/same-sql-other-database/) |
 | [one-row-per-parameter](one-row-per-parameter/) | [One Row per Parameter: Easy to Store, and Then?](https://alexhu.dev/posts/one-row-per-parameter/) |
+| [specs-before-code](specs-before-code/) | [Specs First, Then Code: Most of a Year with OpenSpec](https://alexhu.dev/posts/specs-before-code/) |
+| [frontend-backend-contract](frontend-backend-contract/) | [Testing Across Frontend and Backend (1): Both Sides Pass, the Page Says NaN](https://alexhu.dev/posts/testing-1-who-tests-what/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
