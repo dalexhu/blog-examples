@@ -68,6 +68,8 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [set-e-surprises](set-e-surprises/) | [set -e Stops When It Shouldn't, and Carries On When It Should Stop](https://alexhu.dev/posts/set-e-surprises/) |
 | [docker-stop-ten-seconds](docker-stop-ten-seconds/) | [docker stop Always Takes Ten Seconds](https://alexhu.dev/posts/docker-stop-ten-seconds/) |
 | [index-not-used](index-not-used/) | [There Is an Index, and It Still Reads the Whole Table](https://alexhu.dev/posts/index-not-used/) |
+| [averages-hide-slow-requests](averages-hide-slow-requests/) | [150 ms on Average, and Users Are Waiting Five Seconds](https://alexhu.dev/posts/averages-hide-slow-requests/) |
+| [disk-full-no-files](disk-full-no-files/) | [The Disk Is Full, and You Can't Find What Fills It](https://alexhu.dev/posts/disk-full-no-files/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 

@@ -1,0 +1,39 @@
+fuzzy_compare: true
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series: # every request takes 0.12 s, once with wide and once with narrow buckets
+      - { series: 'wide_bucket{le="0.1"}', values: '0+0x10' }
+      - { series: 'wide_bucket{le="1"}', values: '0+20x10' }
+      - { series: 'wide_bucket{le="+Inf"}', values: '0+20x10' }
+      - { series: 'narrow_bucket{le="0.1"}', values: '0+0x10' }
+      - { series: 'narrow_bucket{le="0.15"}', values: '0+20x10' }
+      - { series: 'narrow_bucket{le="1"}', values: '0+20x10' }
+      - { series: 'narrow_bucket{le="+Inf"}', values: '0+20x10' }
+      # every request takes 30 s, the largest bucket is 1 s
+      - { series: 'small_bucket{le="0.1"}', values: '0+0x10' }
+      - { series: 'small_bucket{le="1"}', values: '0+0x10' }
+      - { series: 'small_bucket{le="+Inf"}', values: '0+20x10' }
+      # two servers: A has 990 fast requests a minute, B has 5 fast and 5 slow ones
+      - { series: 'two_bucket{server="A",le="0.1"}', values: '0+990x10' }
+      - { series: 'two_bucket{server="A",le="5"}', values: '0+990x10' }
+      - { series: 'two_bucket{server="A",le="+Inf"}', values: '0+990x10' }
+      - { series: 'two_bucket{server="B",le="0.1"}', values: '0+5x10' }
+      - { series: 'two_bucket{server="B",le="5"}', values: '0+10x10' }
+      - { series: 'two_bucket{server="B",le="+Inf"}', values: '0+10x10' }
+    promql_expr_test:
+      - expr: histogram_quantile(0.95, rate(wide_bucket[5m]))
+        eval_time: 10m
+        exp_samples: [{ labels: '{}', value: 0.955 }]
+      - expr: histogram_quantile(0.95, rate(narrow_bucket[5m]))
+        eval_time: 10m
+        exp_samples: [{ labels: '{}', value: 0.1475 }]
+      - expr: histogram_quantile(0.95, rate(small_bucket[5m]))
+        eval_time: 10m
+        exp_samples: [{ labels: '{}', value: 1 }]
+      - expr: avg(histogram_quantile(0.95, rate(two_bucket[5m])))
+        eval_time: 10m
+        exp_samples: [{ labels: '{}', value: 2.3025 }]
+      - expr: histogram_quantile(0.95, sum by (le) (rate(two_bucket[5m])))
+        eval_time: 10m
+        exp_samples: [{ labels: '{}', value: 0.09547738693467339 }]
