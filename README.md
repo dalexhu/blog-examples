@@ -106,6 +106,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [code-gets-messier](code-gets-messier/) | [Why Code Keeps Getting Messier](https://alexhu.dev/posts/code-gets-messier/) |
 | [spring-boot-layers](spring-boot-layers/) | [Layers in a Spring Boot Backend: Who May Call Whom](https://alexhu.dev/posts/spring-boot-layers/) |
 | [weekly-delivery-loop](weekly-delivery-loop/) | [A Release Every Week from Two-Week Iterations](https://alexhu.dev/posts/weekly-delivery-loop/) |
+| [review-duplicate-import](review-duplicate-import/) | [Engineering Leadership (6): Which Review Comments Should Block a Merge?](https://alexhu.dev/posts/leadership-review/) |
 
 You need Docker, and Compose v2 for some of them. See the README in each folder for memory, images and expected output.
 
