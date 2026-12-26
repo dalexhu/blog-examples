@@ -3,7 +3,7 @@
 The same 40 rows in two JasperReports templates: `before.jrxml`, as such a report is
 often written, and `after.jrxml`, which follows a few layout rules. `check.py` reads
 the finished PDFs and lists what is wrong. Two more versions show repairs that break
-something else.
+something else. A final negative control swaps S-002 for another S-001 without changing the row count.
 
 - [before.jrxml](before.jrxml) and [after.jrxml](after.jrxml): the templates
 - [check.py](check.py): the rules. The positions of the columns are at the top.
@@ -21,6 +21,7 @@ Docker. The first run downloads the images, the Java libraries and pdfplumber.
 ## Expected output
 
     == before.jrxml, as it is often written
+      ok    sample IDs and counts
       FAIL  all text is there                 S-003 lost 11 of 16 words
       FAIL  no "null"                         37 times
       FAIL  column titles on every page       missing on page 2
@@ -36,6 +37,7 @@ Docker. The first run downloads the images, the Java libraries and pdfplumber.
       FAIL  the time has a time zone          0000-00-00 00:00:00
       2 pages, 9 problems
     == after.jrxml, following the rules
+      ok    sample IDs and counts
       ok    all text is there
       ok    no "null"
       ok    column titles on every page
@@ -51,6 +53,7 @@ Docker. The first run downloads the images, the Java libraries and pdfplumber.
       ok    the time has a time zone
       2 pages, 0 problems
     == after.jrxml, but long text shrinks to fit
+      ok    sample IDs and counts
       ok    all text is there
       ok    no "null"
       ok    column titles on every page
@@ -66,6 +69,7 @@ Docker. The first run downloads the images, the Java libraries and pdfplumber.
       ok    the time has a time zone
       2 pages, 1 problems
     == after.jrxml, but only the long cell grows
+      ok    sample IDs and counts
       ok    all text is there
       ok    no "null"
       ok    column titles on every page
@@ -85,6 +89,7 @@ Docker. The first run downloads the images, the Java libraries and pdfplumber.
       Java, DecimalFormat with HALF_UP    94.13
       JavaScript, toFixed(2)              94.13
       on the page above                   94.12
+      FAIL  sample IDs and counts             missing 1 x S-002; extra 1 x S-001
 
 ## Clean up
 

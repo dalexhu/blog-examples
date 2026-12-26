@@ -52,38 +52,52 @@ In your own repository:
     -- all is well
       ok   contains everything that is in production
       ok   this very commit was accepted: accepted-1
-      ok   migrations that already ran are unchanged
+      ok   existing migration files match the production branch
       ok   the version to go back to: v1.0
            brings: Add quotes
            new migrations: db/migration/V2__quotes.sql
     -- uat moved on after it was accepted
       ok   contains everything that is in production
       NO   nobody accepted this commit
-      ok   migrations that already ran are unchanged
+      ok   existing migration files match the production branch
       ok   the version to go back to: v1.0
            brings: Add quotes; Try a new menu
            new migrations: db/migration/V2__quotes.sql
     -- a hotfix is only in production
       NO   lacks what is only in production: Fix rounding of fees
       ok   this very commit was accepted: accepted-1
-      ok   migrations that already ran are unchanged
+      ok   existing migration files match the production branch
       ok   the version to go back to: v1.0.1
            brings: Add quotes
            new migrations: db/migration/V2__quotes.sql
     -- an old migration was edited
       ok   contains everything that is in production
       ok   this very commit was accepted: accepted-1
-      NO   a migration that already ran was changed or deleted: db/migration/V1__orders.sql
+      NO   an existing migration was edited, deleted or replaced: db/migration/V1__orders.sql
       ok   the version to go back to: v1.0
            brings: Bigger ids
            new migrations: none
     -- nobody knows what is running
       ok   contains everything that is in production
       ok   this very commit was accepted: accepted-1
-      ok   migrations that already ran are unchanged
+      ok   existing migration files match the production branch
       NO   production has no version tag, so there is nothing to go back to
            brings: Add quotes
            new migrations: db/migration/V2__quotes.sql
+    -- a migration was deleted
+      ok   contains everything that is in production
+      ok   this very commit was accepted: accepted-1
+      NO   an existing migration was edited, deleted or replaced: db/migration/V1__orders.sql
+      ok   the version to go back to: v1.0
+           brings: Delete V1
+           new migrations: none
+    -- same contents behind a symbolic link
+      ok   contains everything that is in production
+      ok   this very commit was accepted: accepted-1
+      NO   an existing migration was edited, deleted or replaced: db/migration/V1__orders.sql
+      ok   the version to go back to: v1.0
+           brings: Replace V1 with a link
+           new migrations: none
 
 ## Clean up
 

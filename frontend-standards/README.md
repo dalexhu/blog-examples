@@ -56,6 +56,11 @@ the npm packages.
       eslint, one new violation in another file               stops: 1 problem
       eslint, one old violation fixed                         stops: suppressions left that do not occur anymore
       eslint --prune-suppressions, the list is now 2          passes
+      same file, same rule, one old any replaced by a new one passes
+      the count is still two                                  passes
+      a third any in the same file                            stops: problem
+      regenerating the list hides the increase                passes
+      compare with the original list                          stops: suppression budget exceeded
 
     # Vue: components, names and folders
       the project as it is, npm run check                     passes

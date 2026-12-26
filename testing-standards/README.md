@@ -35,7 +35,7 @@ Spring Boot libraries.
     == the tests use whatever database the settings name
       readsOrderOne, an empty database            readsOrderOne
       readsOrderOne, the shared database          passes
-      ChangedTest, the shared database            refusing to delete rows in jdbc:h2:file:/tmp/shared
+      ChangedTest, the shared database            refusing to delete rows outside in-memory H2
       orders still there                          3 of 3
 
 ## Clean up

@@ -88,3 +88,7 @@ git checkout -q uat; echo 'export const beta = 1' >beta.mjs; save 'Try a new men
 start; feature; git tag accepted-1 uat; hotfix; check 'a hotfix is only in production' accepted-1 1
 start; git checkout -q uat; echo 'create table orders (id bigint);' >db/migration/V1__orders.sql; save 'Bigger ids'; git tag accepted-1; check 'an old migration was edited' accepted-1 1
 start; feature; git tag accepted-1 uat; git tag -d v1.0 >/dev/null; check 'nobody knows what is running' accepted-1 1
+start; git checkout -q uat; rm db/migration/V1__orders.sql; save 'Delete V1'; git tag accepted-1; check 'a migration was deleted' accepted-1 1
+start; git checkout -q uat
+mv db/migration/V1__orders.sql original.sql && ln -s ../../original.sql db/migration/V1__orders.sql || fail 'create symlink'
+save 'Replace V1 with a link'; git tag accepted-1; check 'same contents behind a symbolic link' accepted-1 1

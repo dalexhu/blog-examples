@@ -41,6 +41,7 @@ Docker. The first run downloads Maven's image and the Spring Boot libraries.
       notification without @Transactional    orders saved: 1, the caller gets: no exception
       notification with @Transactional       orders saved: 0, the caller gets: UnexpectedRollbackException
       notification with REQUIRES_NEW         orders saved: 1, the caller gets: no exception
+      notification via self-invocation       orders saved: 1, the caller gets: no exception
     == the same failure, a TimeoutException, in the log
       log.error("... error={}", id, e.getMessage())     1 entries, names the exception: no, line number: no
       log.error("...", id, e)                           1 entries, names the exception: yes, line number: yes

@@ -29,11 +29,21 @@ pages = [(p, p.extract_words(), p.extract_text()) for p in pdf.pages]
 chars = [c for p in pdf.pages for c in p.chars if c['text'].strip()]
 flat = ' '.join(' '.join(w['text'] for w in words) for _, words, _ in pages)
 
+def sample_id(word):
+    return MARGIN <= word['x0'] < MARGIN + 60 and re.fullmatch(r'S-\d+', word['text'])
+
+
+expected = Counter(row['sample'] for row in rows)
+seen = Counter(w['text'] for _, words, _ in pages for w in words if sample_id(w))
+rule('sample IDs and counts', '; '.join(f'{label} {n} x {key}'
+     for label, counts in [('missing', expected - seen), ('extra', seen - expected)]
+     for key, n in counts.items()))
+
 # A remark may wrap, so take all words between the lines above and below the sample's name.
 cut = []
 for row in rows:
     for page, words, _ in pages:
-        for name in (w for w in words if w['text'] == row['sample']):
+        for name in (w for w in words if sample_id(w) and w['text'] == row['sample']):
             middle = (name['top'] + name['bottom']) / 2
             lines = [e['top'] for e in page.horizontal_edges if e['x1'] > REMARK + 50]
             above, below = max(y for y in lines if y < middle), min(y for y in lines if y > middle)
@@ -62,7 +72,9 @@ for name, (left, right) in NUMBERS.items():
             if re.fullmatch(r'\d+(\.\d+)?', w['text']):
                 dots = [c['x0'] for c in column.chars if c['text'] == '.' and abs(c['top'] - w['top']) < 2]
                 points.add(round(dots[0] if dots else w['x1']))
-    if max(points) - min(points) > 1:
+    if not points:
+        spread.append(f"{name}: no values")
+    elif max(points) - min(points) > 1:
         spread.append(f'{name}: {max(points) - min(points)} pt apart')
 glued = [w['text'] for _, words, _ in pages for w in words if re.fullmatch(r'[\d.]+(Pass|Fail)', w['text'])]
 rule('columns do not touch', glued[0] if glued else '')

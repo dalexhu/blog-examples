@@ -23,10 +23,12 @@ class ChangedTest {
     void clean() throws Exception {
         try (var connection = source.getConnection()) {
             var url = connection.getMetaData().getURL();
-            assertTrue(url.startsWith("jdbc:h2:mem:"), "refusing to delete rows in " + url);
+            assertTrue(url != null && url.startsWith("jdbc:h2:mem:"), "refusing to delete rows outside in-memory H2");
+            try (var statement = connection.createStatement()) {
+                statement.executeUpdate("delete from orders");
+                statement.executeUpdate("update stock set amount = 10");
+            }
         }
-        db.sql("delete from orders").update();
-        db.sql("update stock set amount = 10").update();
         mails.sent.clear();
     }
 

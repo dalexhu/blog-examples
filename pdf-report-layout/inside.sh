@@ -19,3 +19,10 @@ echo '== 94.125 with two decimals'
 java -cp /app/classes Round
 echo "  JavaScript, toFixed(2)              $(node -p '(94.125).toFixed(2)')"
 echo "  on the page above                   $(pdftotext -layout "$out/after.pdf" - | grep -A3 -B3 S-003 | grep -oE '94\.1[0-9]')"
+
+# The same row count can conceal one missing sample and one duplicate.
+mkdir -p "$out/duplicate"
+sed 's/^S-002,/S-001,/' data.csv >/tmp/duplicate.csv
+java -cp '/app/classes:/app/lib/*' App /tmp/duplicate.csv "$out/duplicate" after.jrxml
+if python3 check.py "$out/duplicate/after.pdf" data.csv >/tmp/ids; then exit 1; fi
+grep -F 'missing 1 x S-002; extra 1 x S-001' /tmp/ids

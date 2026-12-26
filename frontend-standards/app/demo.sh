@@ -75,3 +75,12 @@ rm src/fresh.ts; sed -i '1d' src/old.ts
 stops 'eslint, one old violation fixed' 'suppressions left that do not occur anymore' npx eslint src
 passes 'eslint --prune-suppressions, the list is now 2' npx eslint src --prune-suppressions
 grep -q '"count": 2' eslint-suppressions.json || fail 'the list was not shortened'
+cp eslint-suppressions.json /tmp/baseline.json
+sed -i '1d' src/old.ts
+echo 'export const replacement = (x: any) => x' >> src/old.ts
+passes 'same file, same rule, one old any replaced by a new one' npx eslint src
+passes 'the count is still two' node check-suppressions.mjs /tmp/baseline.json
+echo 'export const another = (x: any) => x' >> src/old.ts
+stops 'a third any in the same file' 'problem' npx eslint src
+passes 'regenerating the list hides the increase' npx eslint src --suppress-all
+stops 'compare with the original list' 'suppression budget exceeded' node check-suppressions.mjs /tmp/baseline.json

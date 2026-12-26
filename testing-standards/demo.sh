@@ -53,5 +53,8 @@ tests OrderOneTest >/tmp/log 2>&1; a=$(result OrderOneTest); row 'readsOrderOne,
 SPRING_DATASOURCE_URL=$shared SPRING_DATASOURCE_USERNAME=sa tests OrderOneTest >/tmp/log 2>&1; b=$(result OrderOneTest); row 'readsOrderOne, the shared database' "$b"
 [ "$a|$b" = 'readsOrderOne|passes' ] || fail 'fails, passes'
 SPRING_DATASOURCE_URL=$shared SPRING_DATASOURCE_USERNAME=sa tests ChangedTest >/tmp/log 2>&1
-row 'ChangedTest, the shared database' "$(grep -oE 'refusing to delete rows in [^ ]+' /tmp/log | head -1)"
+[ "$?" -ne 0 ] || fail 'shared database was accepted'
+guard='refusing to delete rows outside in-memory H2'
+grep -qF "$guard" /tmp/log || fail 'expected the database guard'
+row 'ChangedTest, the shared database' "$guard"
 left=$(sql 'select count(*) as n from orders' | grep -oE '^[0-9]+' | head -1); row 'orders still there' "$left of 3"; [ "$left" = 3 ] || fail '3 orders'

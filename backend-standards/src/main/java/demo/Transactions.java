@@ -18,6 +18,8 @@ public class Transactions {
         @Transactional
         public void sameTransaction() { plain(); }
 
+        public void selfInvocation() { sameTransaction(); }
+
         @Transactional(propagation = Propagation.REQUIRES_NEW)
         public void ownTransaction() { plain(); }
     }
@@ -48,6 +50,7 @@ public class Transactions {
             show(app.getBean(Orders.class), db, "without @Transactional", n::plain);
             show(app.getBean(Orders.class), db, "with @Transactional", n::sameTransaction);
             show(app.getBean(Orders.class), db, "with REQUIRES_NEW", n::ownTransaction);
+            show(app.getBean(Orders.class), db, "via self-invocation", n::selfInvocation);
         }
     }
 

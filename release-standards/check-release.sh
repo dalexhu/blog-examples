@@ -16,14 +16,15 @@ accepted=$(git tag --points-at "$commit" 'accepted-*' | head -1)
 if [ -n "$accepted" ]; then yes "this very commit was accepted: $accepted"
 else no 'nobody accepted this commit'; fi
 
-changed=$(git diff --name-only --no-renames --diff-filter=MD "$live...$commit" -- db/migration | paste -sd ' ' -)
-if [ -z "$changed" ]; then yes 'migrations that already ran are unchanged'
-else no "a migration that already ran was changed or deleted: $changed"; fi
+changed=$(git diff --name-only --no-renames --diff-filter=MDT "$live" "$commit" -- db/migration | paste -sd ' ' -)
+[ "$?" -eq 0 ] || { echo 'NO   cannot compare migrations'; exit 2; }
+if [ -z "$changed" ]; then yes 'existing migration files match the production branch'
+else no "an existing migration was edited, deleted or replaced: $changed"; fi
 
 running=$(git tag --points-at "$live" 'v*' | head -1)
 if [ -n "$running" ]; then yes "the version to go back to: $running"
 else no 'production has no version tag, so there is nothing to go back to'; fi
 
 echo "     brings: $(git log --reverse --no-merges --format=%s "$live..$commit" | paste -sd ';' - | sed 's/;/; /g')"
-echo "     new migrations: $(git diff --name-only --no-renames --diff-filter=A "$live...$commit" -- db/migration | paste -sd ' ' - | grep . || echo none)"
+echo "     new migrations: $(git diff --name-only --no-renames --diff-filter=A "$live" "$commit" -- db/migration | paste -sd ' ' - | grep . || echo none)"
 exit $bad

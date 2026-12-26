@@ -12,7 +12,7 @@ has 'metrics: 0 of 6'; has 'metrics: 6 of 6'; has '405  {'
 
 echo '== the notification fails and the exception is caught'
 run Transactions; grep '^  ' /tmp/out
-[ "$(grep -oE 'saved: [01]' /tmp/out | tr -dc 01)" = 101 ] || fail 'orders 1, 0, 1'
+[ "$(grep -oE 'saved: [01]' /tmp/out | tr -dc 01)" = 1011 ] || fail 'orders 1, 0, 1, 1'
 has UnexpectedRollbackException
 
 echo '== the same failure, a TimeoutException, in the log'

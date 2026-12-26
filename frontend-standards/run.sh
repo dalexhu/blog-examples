@@ -2,7 +2,7 @@
 # What a frontend toolchain stops, and what it lets through. Needs only Docker.
 set -euo pipefail
 cd "$(dirname "$0")"
-image=frontend-standards-demo
+image=frontend-standards-demo-$$
 out=$(mktemp -d)
 trap 'docker image rm -f "$image:app" "$image:vue" >/dev/null 2>&1 || true; rm -rf "$out"' EXIT
 
