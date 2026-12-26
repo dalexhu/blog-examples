@@ -1,0 +1,10 @@
+spring:
+  main:
+    banner-mode: off
+    log-startup-info: false
+logging:
+  level:
+    root: error
+    app: info
+mail:
+  host: smtp.example.com

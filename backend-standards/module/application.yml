@@ -1,0 +1,5 @@
+# The defaults that a mail module brings along in its own jar.
+mail:
+  host: localhost
+  port: 587
+  from: noreply@example.com
