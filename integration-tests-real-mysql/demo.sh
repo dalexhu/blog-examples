@@ -58,4 +58,5 @@ two() { # label
   echo "   $1: $bad of 3 attempts failed"
 }
 two 'a database for each run'
+[ $bad = 0 ] || { echo 'these should all pass'; cat /tmp/loga /tmp/logb | tail -30; exit 1; }
 export DB_NAME=shared; two 'one shared database    '

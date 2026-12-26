@@ -15,9 +15,14 @@ schema='DROP TABLE IF EXISTS item; CREATE TABLE item (id INT PRIMARY KEY, stock 
 INSERT INTO item VALUES (1, 10, NULL, 1, NULL);'
 reset() { echo "$schema" | my; }
 stock() { echo 'SELECT stock FROM item' | my; }
-# Two sessions run the same SQL, the second one starts 0.3 s later.
-both() { (echo "$1" | my > "$tmp/a") & (sleep 0.3; echo "$1" | my > "$tmp/b") & wait
-         cat "$tmp/a" "$tmp/b" | grep ERROR || true; }
+# Two sessions run the same SQL, the second one starts 0.3 s later. A session may only fail with one of the two
+# errors that this example is about. If one of them never ran, 9 would look like a lost update.
+ended() { # process, its output
+  wait "$1" && ! grep -q ERROR "$2" || grep -qE 'Deadlock found|could not serialize' "$2" || { echo 'a session failed:'; cat "$2"; exit 1; } >&2
+}
+two() { (echo "$2" | $1 > "$tmp/a") & local a=$!; (sleep 0.3; echo "$2" | $1 > "$tmp/b") & local b=$!
+        ended $a "$tmp/a"; ended $b "$tmp/b"; cat "$tmp/a" "$tmp/b" | grep ERROR || true; }
+both() { two my "$1"; }
 row() { printf '%-44s%s\n' "$1" "$2"; }
 
 echo '== 10 in stock, two people sell one each at the same time (8 is right)'
@@ -36,8 +41,7 @@ UPDATE item SET stock = :s - 1 WHERE id = 1; COMMIT;'
 for level in 'READ COMMITTED' 'REPEATABLE READ'; do
   echo 'UPDATE item SET stock = 10' | pg
   sql=${pgbody/LEVEL_HERE/$level}
-  (echo "$sql" | pg >/dev/null) & (sleep 0.3; echo "$sql" | pg | grep ERROR > "$tmp/b" || true) & wait
-  e=$(cat "$tmp/b")
+  e=$(two pg "$sql")
   row "PostgreSQL, $level" "$(echo 'SELECT stock FROM item' | pg)${e:+, one gets: $e}"
 done
 

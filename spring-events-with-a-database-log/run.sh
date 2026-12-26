@@ -74,8 +74,8 @@ app b work --events.sweep=true
 echo "   the same right after sending the mail: mails $(sql 'SELECT COUNT(*) FROM mail')"
 
 echo; echo "5. Node a is only slow, and node b takes over its claim"
-fresh; app a place 1 --demo.stock=slow --logging.pattern.console='   log: %m%n' &
-sleep 3; app b work --events.sweep=true; wait
+fresh; app a place 1 --demo.stock=slow --logging.pattern.console='   log: %m%n' & a=$!
+sleep 3; app b work --events.sweep=true; wait $a
 echo "   reserve-stock started $(sql "SELECT COUNT(*) FROM started WHERE handler = 'reserve-stock'") times, stock went down by $(sql 'SELECT 1000 - quantity FROM stock')"
 
 echo; echo "6. Two nodes, 200 orders, 600 runs"
@@ -84,11 +84,13 @@ count() {
        "more than once $(sql 'SELECT COUNT(*) FROM (SELECT 1 FROM started GROUP BY event_id, handler HAVING COUNT(*) > 1) x')," \
        "by a $(sql "SELECT COUNT(*) FROM started WHERE node = 'a'"), by b $(sql "SELECT COUNT(*) FROM started WHERE node = 'b'")"
 }
+both() { for p in "$@"; do wait "$p" || { echo "one of the two nodes failed"; exit 1; }; done; }
 fresh; app a store-only 200
-app a work --events.sweep=true --demo.no-lock=true --logging.level.example=OFF & app b work --events.sweep=true --demo.no-lock=true --logging.level.example=OFF & wait
+app a work --events.sweep=true --demo.no-lock=true --logging.level.example=OFF & a=$!
+app b work --events.sweep=true --demo.no-lock=true --logging.level.example=OFF & b=$!; both $a $b
 count "plain SELECT          "
 fresh; app a store-only 200
-app a work --events.sweep=true & app b work --events.sweep=true & wait
+app a work --events.sweep=true & a=$!; app b work --events.sweep=true & b=$!; both $a $b
 count "FOR UPDATE SKIP LOCKED"
 
 echo; echo "7. Clean up what is done (here: at once, normally after some weeks)"

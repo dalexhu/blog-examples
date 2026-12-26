@@ -52,7 +52,9 @@ row 'UPDATE ... WHERE v = 42 on this table:' "$(echo "UPDATE code SET v = 'x' WH
 
 echo '== an update in an open transaction, then somebody updates another order'
 for v in "'500007'" 500007; do
-  echo "START TRANSACTION; UPDATE orders SET note = 'a' WHERE order_no = $v; DO SLEEP(5); ROLLBACK;" | my & sleep 2
+  echo "START TRANSACTION; UPDATE orders SET note = 'a' WHERE order_no = $v; DO SLEEP(5); ROLLBACK;" | my & open=$!; sleep 2
   r=$(echo "SET innodb_lock_wait_timeout = 1; UPDATE orders SET note = 'b' WHERE id = 90000; SELECT 'works';" | my || true)
-  row "WHERE order_no = $v, the other update:" "${r%;*}"; wait
+  row "WHERE order_no = $v, the other update:" "${r%;*}"
+  wait $open || { echo 'the open transaction failed, so the line above says nothing'; exit 1; }
+  case "$v $r" in "'500007' works" | "500007 ERROR 1205"*) ;; *) echo 'not what the example is about'; exit 1;; esac
 done

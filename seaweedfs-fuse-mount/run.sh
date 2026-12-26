@@ -26,7 +26,8 @@ race() { # both clients append 200 lines to the same file, starting in the same 
   t=$(($(on m1 'cut -d. -f1 /proc/uptime') + 3))
   loop="while [ \$(cut -d. -f1 /proc/uptime) -lt $t ]; do sleep 0.01; done; bad=0
     for i in \$(seq 200); do echo line >>/mnt/t/log || bad=\$((bad + 1)); done 2>/dev/null; echo \$bad"
-  on m1 "$loop" >"$tmp/1" & on m2 "$loop" >"$tmp/2" & wait
+  on m1 "$loop" >"$tmp/1" & p1=$!; on m2 "$loop" >"$tmp/2" & p2=$!
+  wait $p1 && wait $p2 || { echo "one of the two clients did not run"; exit 1; }
   sleep 1
   echo "400 lines appended, $(($(cat "$tmp/1") + $(cat "$tmp/2"))) reported an error, $(on m1 'wc -l </mnt/t/log') are in the file"
 }

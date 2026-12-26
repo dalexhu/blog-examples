@@ -7,7 +7,11 @@ apk add -q qemu-img >/dev/null
 cd /tmp
 # Write or read a pattern the way a virtual machine would write or read its disk.
 write() { qemu-io -f qcow2 -c "write -P $2 $3 $4" "$1" >/dev/null; }
-holds() { qemu-io -r -f qcow2 -c "read -P $2 $3 64k" "$1" 2>&1 | grep -q 'verification failed' && echo no || echo yes; }
+# Every answer below should be yes. Anything else is remembered, and the script ends with an error.
+holds() {
+  if out=$(qemu-io -r -f qcow2 -c "read -P $2 $3 64k" "$1" 2>&1); then rc=0; else rc=$?; fi
+  case "$rc $out" in *'verification failed'*) echo no; touch bad;; 0*) echo yes;; *) echo "can't read it"; touch bad;; esac
+}
 size() { du -k "$1" | awk '{printf "%.1f MiB\n", $1 / 1024}'; }
 
 # A stand-in for a system image: 3 GiB, 100 MiB of random data and 300 MiB that compresses well.
@@ -48,7 +52,9 @@ for n in node01 node02; do qemu-img rebase -u -F qcow2 -b base-v1.qcow2 $n.qcow2
 echo "   node02 reads the old base again: $(holds node02.qcow2 0xaa 1G)"
 
 echo "== two writers on one disk"
-qemu-io -f qcow2 -c 'sleep 4000' node01.qcow2 >/dev/null & sleep 1
-qemu-io -f qcow2 -c 'write 0 4k' node01.qcow2 2>&1 | head -1 | sed 's/^/   /'
-wait
+qemu-io -f qcow2 -c 'sleep 4000' node01.qcow2 >/dev/null & first=$!; sleep 1
+second=$(qemu-io -f qcow2 -c 'write 0 4k' node01.qcow2 2>&1 | head -1); echo "   $second"
+wait $first || { echo "the first writer failed"; exit 1; }
+case $second in *'Failed to get "write" lock'*) ;; *) echo "the second writer was not refused"; exit 1;; esac
+[ ! -e bad ] || { echo "at least one answer above is not yes"; exit 1; }
 IN
