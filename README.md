@@ -65,6 +65,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [editing-a-copy](editing-a-copy/) | [You Pressed Cancel, and the List Changed Anyway](https://alexhu.dev/posts/editing-a-copy/) |
 | [numbers-in-the-browser](numbers-in-the-browser/) | [The Number Was Right Until It Reached the Browser](https://alexhu.dev/posts/numbers-in-the-browser/) |
 | [list-keys](list-keys/) | [Delete the First Row, and the Notes Belong to the Wrong People](https://alexhu.dev/posts/list-keys/) |
+| [frontend-standards](frontend-standards/) | [Frontend Standards: What the Document Says and What Actually Stops You](https://alexhu.dev/posts/frontend-standards/) |
 | [save-every-section](save-every-section/) | [It Said Saved, but Half of It Was Missing](https://alexhu.dev/posts/save-every-section/) |
 | [rules-that-never-ran](rules-that-never-ran/) | [The Tests Passed, and the Validation Rule Never Ran](https://alexhu.dev/posts/rules-that-never-ran/) |
 | [lost-update](lost-update/) | [It Was in a Transaction, and One Sale Still Went Missing](https://alexhu.dev/posts/lost-update/) |
