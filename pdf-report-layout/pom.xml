@@ -1,0 +1,9 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId><artifactId>app</artifactId><version>1</version>
+  <dependencies>
+    <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports</artifactId><version>6.21.3</version></dependency>
+    <!-- DejaVu Sans as a font extension: embedded, the same on every machine -->
+    <dependency><groupId>net.sf.jasperreports</groupId><artifactId>jasperreports-fonts</artifactId><version>6.21.3</version></dependency>
+  </dependencies>
+</project>

@@ -52,6 +52,7 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [letsencrypt-renewal](letsencrypt-renewal/) | [Let's Encrypt: Getting a Certificate Is Easy, Renewing Is the Hard Part](https://alexhu.dev/posts/letsencrypt-renewal/) |
 | [jar-conflict](jar-conflict/) | [The Class Is There, but Its Method Isn't](https://alexhu.dev/posts/jar-conflict/) |
 | [pdf-missing-characters](pdf-missing-characters/) | [The PDF Was Exported, but the Emoji Are Gone](https://alexhu.dev/posts/pdf-missing-characters/) |
+| [pdf-report-layout](pdf-report-layout/) | [PDF Report Standards: Let a Script Look Before Your Customer Does](https://alexhu.dev/posts/pdf-report-standards/) |
 | [design-patterns/today](design-patterns/today/) | [Design Patterns (1): Which Patterns Still Matter Today?](https://alexhu.dev/posts/design-patterns-today/) |
 | [design-patterns/branches](design-patterns/branches/) | [Design Patterns (2): More and More Branches? Strategy, State or Template Method](https://alexhu.dev/posts/design-patterns-branches/) |
 | [design-patterns/layers](design-patterns/layers/) | [Design Patterns (3): Decorator and Proxy Add a Layer Without Touching the Code](https://alexhu.dev/posts/design-patterns-layers/) |

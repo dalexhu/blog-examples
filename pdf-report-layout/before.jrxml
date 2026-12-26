@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" name="before" pageWidth="612" pageHeight="792" columnWidth="504" leftMargin="54" rightMargin="54" topMargin="54" bottomMargin="54">
+  <style name="base" isDefault="true" fontName="DejaVu Sans" fontSize="9"/>
+  <parameter name="generated" class="java.lang.String"/>
+  <field name="sample" class="java.lang.String"/>
+  <field name="date" class="java.util.Date"/>
+  <field name="weight" class="java.lang.Double"/>
+  <field name="purity" class="java.lang.Double"/>
+  <field name="result" class="java.lang.String"/>
+  <field name="remark" class="java.lang.String"/>
+  <title>
+    <band height="50">
+      <textField >
+        <reportElement x="0" y="0" width="504" height="24" forecolor="#000000"/>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="14" isBold="true"/></textElement>
+        <textFieldExpression><![CDATA["SAMPLE TEST REPORT"]]></textFieldExpression>
+      </textField>
+      <staticText>
+        <reportElement x="0" y="30" width="60" height="20"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+        <text><![CDATA[Sample]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="60" y="30" width="72" height="20"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+        <text><![CDATA[Date]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="132" y="30" width="88" height="20"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+        <text><![CDATA[Weight (g)]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="220" y="30" width="78" height="20"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+        <text><![CDATA[Purity (%)]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="298" y="30" width="56" height="20"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+        <text><![CDATA[Result]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="354" y="30" width="150" height="20"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+        <text><![CDATA[Remark]]></text>
+      </staticText>
+    </band>
+  </title>
+  <detail>
+    <band height="20">
+      <textField >
+        <reportElement x="0" y="0" width="60" height="20" forecolor="#000000"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA[$F{sample}]]></textFieldExpression>
+      </textField>
+      <textField  pattern="MM/dd/yyyy">
+        <reportElement x="60" y="0" width="72" height="20" forecolor="#000000"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
+      </textField>
+      <textField  pattern="#.##">
+        <reportElement x="132" y="0" width="88" height="20" forecolor="#000000"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA[$F{weight}]]></textFieldExpression>
+      </textField>
+      <textField  pattern="#.##">
+        <reportElement x="220" y="0" width="78" height="20" forecolor="#000000"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA[$F{purity}]]></textFieldExpression>
+      </textField>
+      <textField >
+        <reportElement x="298" y="0" width="56" height="20" forecolor="#000000"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA[$F{result}]]></textFieldExpression>
+      </textField>
+      <textField >
+        <reportElement x="354" y="0" width="150" height="20" forecolor="#000000"/>
+        <box leftPadding="0" rightPadding="0" topPadding="0" bottomPadding="0"><pen lineWidth="0.5"/></box>
+        <textElement textAlignment="Left" verticalAlignment="Middle"><font size="9" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA[$F{remark}]]></textFieldExpression>
+      </textField>
+    </band>
+  </detail>
+  <pageFooter>
+    <band height="20">
+      <textField >
+        <reportElement x="0" y="6" width="190" height="14" forecolor="#999999"/>
+        <textElement textAlignment="Left" verticalAlignment="Middle"><font size="8" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA["Generated: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+      </textField>
+      <textField >
+        <reportElement x="190" y="6" width="124" height="14" forecolor="#000000"/>
+        <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+      </textField>
+      <textField >
+        <reportElement x="364" y="6" width="140" height="14" forecolor="#999999"/>
+        <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8" isBold="false"/></textElement>
+        <textFieldExpression><![CDATA["Ver: 1.0"]]></textFieldExpression>
+      </textField>
+    </band>
+  </pageFooter>
+</jasperReport>
