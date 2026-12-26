@@ -52,15 +52,18 @@ It takes a few seconds once the image is there.
     == open/closed: discounts in a list
        same amount as tidy.py in 800 of 800 orders
        member in a festival, 500: festival last 450, festival first 400
-    == Liskov: every discount promises 0 <= result <= amount
+    == Liskov: None if it does not apply, otherwise 0 <= result <= amount
        member: kept
        coupon: kept
        festival: kept
-       careless_coupon: broken at [50], result -50
+       careless_coupon: broken, 0 -> -100, 50 -> -50
+       forgetful_coupon: broken, 0 -> None, 50 -> None
     == dependency inversion: the carrier changes, the rule does not
        leaky: A 1030, A without service 999, B KeyError 'fee_cents'
        translated: A 1030, A without service NoService
        translated: B 1030, B without service NoService
+       30.99 from A: ValueError 30.99 is not a whole amount
+       30.99 from B: ValueError 30.99 is not a whole amount
     == interface segregation: a fake for a report that only calls find()
        Store: cannot be created, also needs archive, delete, save
        Reader: works, total 500

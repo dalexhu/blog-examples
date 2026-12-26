@@ -1,4 +1,5 @@
-# My first version of rolling.yml. After a failure, a repaired server is never put back: see the last two steps.
+# My first version of rolling.yml, with two mistakes. After a failure, a repaired server is never put back: see
+# the last two steps. And if apt fails, "|| true" turns that into "nothing to update".
 - name: Everyone is healthy before one is taken away
   hosts: web
   gather_facts: false

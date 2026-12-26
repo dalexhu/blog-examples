@@ -31,8 +31,16 @@ def careless_coupon(o, amount):
     return amount - 100 if o["coupon"] else None
 
 
-def broken_promises(rule, o, amounts):
-    return [a for a in amounts if not 0 <= rule(o, a) <= a]
+def forgetful_coupon(o, amount):
+    if o["coupon"] and amount >= 100:  # says nothing about small orders
+        return amount - 100
+
+
+def broken_promises(rule, o, amounts, applies=True):
+    """None means "not for this order"; a rule that applies has to answer with 0 <= result <= amount."""
+    answers = [(a, rule(o, a)) for a in amounts]
+    return [(a, after) for a, after in answers
+            if (after is None if applies else after is not None) or (after is not None and not 0 <= after <= a)]
 
 
 # Dependency inversion: the rule asks for a fee and does not know who answers.
@@ -44,16 +52,22 @@ def total(amount, fee):
     return amount + fee()
 
 
+def whole(amount):  # the prices here have no cents, so refuse them instead of dropping them
+    if amount != int(amount):
+        raise ValueError(f"{amount} is not a whole amount")
+    return int(amount)
+
+
 def carrier_a(reply):  # cents, and -1 means "we do not deliver there"
     if reply["fee_cents"] < 0:
         raise NoService
-    return reply["fee_cents"] // 100
+    return whole(Decimal(reply["fee_cents"]) / 100)
 
 
 def carrier_b(reply):  # a decimal string and a flag
     if not reply["available"]:
         raise NoService
-    return int(Decimal(reply["price"]))
+    return whole(Decimal(reply["price"]))
 
 
 def leaky_total(amount, reply):  # reads carrier A's reply right in the rule

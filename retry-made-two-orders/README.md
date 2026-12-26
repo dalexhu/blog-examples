@@ -32,6 +32,12 @@ Docker, and access to the npm registry.
     == the same key from another user
     key alone is unique                           1 order   bob gets 201 {"id":1}
     user, operation and key are unique            2 orders  bob gets 201 {"id":2}
+    == which answers make the client ask again?
+    409, code REQUEST_IN_PROGRESS                 2 requests  201
+    409, code KEY_CONFLICT                        1 request   409
+    400, the message mentions the code            1 request   400
+    201, the item is called like the code         1 request   201
+    never an answer                               5 requests  unknown
 
 ## Clean up
 

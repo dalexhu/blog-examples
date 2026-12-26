@@ -14,8 +14,15 @@
   serial: 1
   any_errors_fatal: true
   tasks:
+    # Two steps, so that "could not look" never reads as "nothing to do". Without the option,
+    # apt-get update ends with 0 even if a source can't be reached.
+    - name: Package lists are fresh
+      ansible.builtin.command: apt-get -qq -o APT::Update::Error-Mode=any update
+      changed_when: false
+      check_mode: false
+
     - name: What is waiting
-      ansible.builtin.shell: apt-get -qq update && apt-get -s dist-upgrade | grep -c ^Inst || true
+      ansible.builtin.command: apt-get -s dist-upgrade
       register: waiting
       changed_when: false
       check_mode: false
@@ -26,7 +33,7 @@
       register: flag_before
 
     - name: Update this server
-      when: waiting.stdout | int > 0 or flag_before.stat.exists
+      when: waiting.stdout is search('^Inst ', multiline=True) or flag_before.stat.exists
       block:
         - name: Out of the load balancer
           ansible.builtin.replace:
@@ -81,8 +88,19 @@
       delegate_to: lb
       register: back
 
+    # Every time, not only after a change: an earlier run may have stopped between the file and the reload.
     - name: Load balancer reloaded again
-      ansible.builtin.command: nginx -s reload
+      ansible.builtin.shell: nginx -t && nginx -s reload
       delegate_to: lb
-      changed_when: true
-      when: back is changed
+      changed_when: back is changed
+
+    - name: The load balancer sends requests here
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        return_content: true
+      delegate_to: lb
+      register: through
+      until: through.content is defined and through.content.startswith(inventory_hostname ~ ' ')
+      retries: 30
+      delay: 0.2
+      check_mode: false

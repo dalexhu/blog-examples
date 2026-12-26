@@ -1,6 +1,6 @@
 # Blog examples
 
-Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folder has a `run.sh` that starts throwaway Docker containers with made-up data, shows the point of the post, and removes everything again.
+Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folder has a script, nearly always `run.sh`, that starts throwaway Docker containers with made-up data, shows the point of the post, and removes everything again. The README in the folder says what to run and what it needs.
 
 | Example | Post |
 |---|---|
@@ -52,17 +52,17 @@ Runnable examples for the posts on [alexhu.dev](https://alexhu.dev/). Each folde
 | [letsencrypt-renewal](letsencrypt-renewal/) | [Let's Encrypt: Getting a Certificate Is Easy, Renewing Is the Hard Part](https://alexhu.dev/posts/letsencrypt-renewal/) |
 | [jar-conflict](jar-conflict/) | [The Class Is There, but Its Method Isn't](https://alexhu.dev/posts/jar-conflict/) |
 | [pdf-missing-characters](pdf-missing-characters/) | [The PDF Was Exported, but the Emoji Are Gone](https://alexhu.dev/posts/pdf-missing-characters/) |
-| [design-patterns](design-patterns/) | [What Is Left of the Design Patterns Today](https://alexhu.dev/posts/design-patterns-today/) |
-| [design-patterns/branches](design-patterns/branches/) | [More and More Branches: Strategy, State or Template Method](https://alexhu.dev/posts/design-patterns-branches/) |
-| [design-patterns/layers](design-patterns/layers/) | [Adding a Layer Without Touching the Code: Decorator and Proxy](https://alexhu.dev/posts/design-patterns-layers/) |
+| [design-patterns/today](design-patterns/today/) | [Design Patterns (Part 1) · Which Patterns Still Matter Today?](https://alexhu.dev/posts/design-patterns-today/) |
+| [design-patterns/branches](design-patterns/branches/) | [Design Patterns (Part 2) · More and More Branches: Strategy, State or Template Method](https://alexhu.dev/posts/design-patterns-branches/) |
+| [design-patterns/layers](design-patterns/layers/) | [Design Patterns (Part 3) · Adding a Layer Without Touching the Code: Decorator and Proxy](https://alexhu.dev/posts/design-patterns-layers/) |
+| [design-patterns/creating](design-patterns/creating/) | [Design Patterns (Part 4) · Creating Objects: Factory, Builder and Prototype](https://alexhu.dev/posts/design-patterns-creating/) |
+| [design-patterns/only-one](design-patterns/only-one/) | [Design Patterns (Part 5) · Only One of It: Singleton, and What to Use Instead](https://alexhu.dev/posts/design-patterns-only-one/) |
+| [design-patterns/boundaries](design-patterns/boundaries/) | [Design Patterns (Part 6) · Keeping Other People’s Interfaces Out: Adapter, Facade and Bridge](https://alexhu.dev/posts/design-patterns-boundaries/) |
+| [design-patterns/requests](design-patterns/requests/) | [Design Patterns (Part 7) · Pass It On, Queue It, Undo It: Chain, Command and Memento](https://alexhu.dev/posts/design-patterns-requests/) |
+| [design-patterns/events](design-patterns/events/) | [Design Patterns (Part 8) · Something Changed, Who Needs to Know? Observer and Mediator](https://alexhu.dev/posts/design-patterns-events/) |
+| [design-patterns/trees](design-patterns/trees/) | [Design Patterns (Part 9) · One Tree, Several Ways Through It: The Last Five Patterns](https://alexhu.dev/posts/design-patterns-trees/) |
 | [late-search-results](late-search-results/) | [The First Search Came Back Last, and Its Results Stayed](https://alexhu.dev/posts/late-search-results/) |
 | [editing-a-copy](editing-a-copy/) | [You Pressed Cancel, and the List Changed Anyway](https://alexhu.dev/posts/editing-a-copy/) |
-| [design-patterns/creating](design-patterns/creating/) | [Creating Objects: Factory, Builder and Prototype](https://alexhu.dev/posts/design-patterns-creating/) |
-| [design-patterns/only-one](design-patterns/only-one/) | [Only One of It: Singleton, and What to Use Instead](https://alexhu.dev/posts/design-patterns-only-one/) |
-| [design-patterns/boundaries](design-patterns/boundaries/) | [Keeping Other People’s Interfaces Out: Adapter, Facade and Bridge](https://alexhu.dev/posts/design-patterns-boundaries/) |
-| [design-patterns/requests](design-patterns/requests/) | [Pass It On, Queue It, Undo It: Chain, Command and Memento](https://alexhu.dev/posts/design-patterns-requests/) |
-| [design-patterns/events](design-patterns/events/) | [Something Changed, Who Needs to Know? Observer and Mediator](https://alexhu.dev/posts/design-patterns-events/) |
-| [design-patterns/trees](design-patterns/trees/) | [One Tree, Several Ways Through It: The Last Five Patterns](https://alexhu.dev/posts/design-patterns-trees/) |
 | [numbers-in-the-browser](numbers-in-the-browser/) | [The Number Was Right Until It Reached the Browser](https://alexhu.dev/posts/numbers-in-the-browser/) |
 | [list-keys](list-keys/) | [Delete the First Row, and the Notes Belong to the Wrong People](https://alexhu.dev/posts/list-keys/) |
 | [save-every-section](save-every-section/) | [It Said Saved, but Half of It Was Missing](https://alexhu.dev/posts/save-every-section/) |

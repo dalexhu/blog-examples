@@ -76,6 +76,7 @@ CREATE TABLE orders (
 INSERT INTO customers SELECT a.n*1000+b.n, CONCAT('Customer ', a.n*1000+b.n), CONCAT('c', a.n*1000+b.n, '@example.com')
   FROM seq a, seq b WHERE a.n < 100;
 SQL
+  local i pid pids=() rows
   for i in 0 1 2 3; do   # four sessions, each its own id range
     docker exec -i -e MYSQL_PWD=$PW "$P-src" mysql -h127.0.0.1 -uroot shop <<SQL &
 SET sql_log_bin = 0;
@@ -87,11 +88,14 @@ INSERT INTO events SELECT id, CRC32(id) % 2000000, ELT(1 + CRC32(id+5) % 5, 'cre
     '2025-01-01' + INTERVAL (CRC32(id+9) % 31000000) SECOND
   FROM (SELECT ($i*500+a.n)*1000+b.n AS id FROM seq a, seq b WHERE a.n < 500) t;
 SQL
+    pids+=($!)
   done
-  wait
+  for pid in "${pids[@]}"; do wait "$pid" || { echo "loading the data failed"; return 1; }; done
   q src "SET sql_log_bin=0; DROP TABLE shop.seq; ANALYZE TABLE shop.orders, shop.events, shop.customers;" >/dev/null
   q src "CREATE USER 'app'@'%' IDENTIFIED BY 'example-only-app'; GRANT SELECT, INSERT ON shop.* TO 'app'@'%';"
-  q src "SELECT 'rows', (SELECT COUNT(*) FROM shop.orders), (SELECT COUNT(*) FROM shop.events), (SELECT COUNT(*) FROM shop.customers)"
+  rows=$(q src "SELECT 'rows', (SELECT COUNT(*) FROM shop.orders), (SELECT COUNT(*) FROM shop.events), (SELECT COUNT(*) FROM shop.customers)")
+  echo "$rows"
+  [ "$rows" = $'rows\t2000000\t2000000\t100000' ] || { echo "the data is not complete, nothing is measured"; return 1; }
   q src "SELECT 'MB data, indexes', ROUND(SUM(data_length)/1048576), ROUND(SUM(index_length)/1048576) FROM information_schema.tables WHERE table_schema='shop'"
   size "source .ibd files" /var/lib/mysql/shop
 }

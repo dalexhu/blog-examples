@@ -20,11 +20,12 @@ both = plain | {"member": True, "festival": True}
 print(f"   member in a festival, 500: festival last {p.discount(both, 500, (p.member, p.coupon, p.festival))}, "
       f"festival first {p.discount(both, 500, (p.festival, p.member, p.coupon))}")
 
-print("== Liskov: every discount promises 0 <= result <= amount")
-o = plain | {"member": True, "coupon": True, "festival": True}
-for rule in (p.member, p.coupon, p.festival, p.careless_coupon):
-    bad = p.broken_promises(rule, o, amounts)
-    print(f"   {rule.__name__}: " + ("kept" if not bad else f"broken at {bad}, result {rule(o, bad[0])}"))
+print("== Liskov: None if it does not apply, otherwise 0 <= result <= amount")
+on = plain | {"member": True, "coupon": True, "festival": True}
+for rule, kept in ((p.member, True), (p.coupon, True), (p.festival, True), (p.careless_coupon, False), (p.forgetful_coupon, False)):
+    bad = p.broken_promises(rule, on, [0, *amounts]) + p.broken_promises(rule, plain, [0, *amounts], applies=False)
+    assert (not bad) == kept, (rule.__name__, bad)
+    print(f"   {rule.__name__}: " + ("kept" if not bad else "broken, " + ", ".join(f"{a} -> {after}" for a, after in bad)))
 
 print("== dependency inversion: the carrier changes, the rule does not")
 a, a_none = {"fee_cents": 3000}, {"fee_cents": -1}
@@ -34,6 +35,8 @@ print(f"   leaky: A {attempt(p.leaky_total, 1000, a)}, A without service {attemp
 for name, translate, reply, none in (("A", p.carrier_a, a, a_none), ("B", p.carrier_b, b, b_none)):
     print(f"   translated: {name} {attempt(p.total, 1000, lambda: translate(reply))}, "
           f"{name} without service {attempt(p.total, 1000, lambda: translate(none))}")
+print(f"   30.99 from A: {attempt(p.carrier_a, {'fee_cents': 3099})}")
+print(f"   30.99 from B: {attempt(p.carrier_b, {'price': '30.99', 'available': True})}")
 
 print("== interface segregation: a fake for a report that only calls find()")
 

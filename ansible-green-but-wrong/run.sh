@@ -87,7 +87,18 @@ pages
 title "--diff can print a password that Vault keeps encrypted"
 ctl sh -c 'echo demo-vault-pass > /root/vp; echo "db_password: not-a-real-one" > vault.yml; ansible-vault encrypt --vault-password-file /root/vp vault.yml 2>/dev/null'
 echo "  in Git:                           $(ctl head -c 14 vault.yml)"
-secret() { ctl "$@" secret.yml --check --diff --vault-password-file /root/vp 2>/dev/null | grep -E 'DB_PASSWORD' || echo "(not shown)"; }
-echo "  ansible-core 2.18.6:              $(secret /opt/ansible-old/bin/ansible-playbook)"
-echo "  ansible-core 2.22.1:              $(secret ansible-playbook)"
-echo "  ansible-core 2.18.6, diff: false: $(secret /opt/ansible-old/bin/ansible-playbook -e show_diff=false)"
+# "Not shown" only counts if the step really ran and would have written the file.
+secret() {
+  want=$1; shift
+  out=$(ctl "$@" secret.yml --check --diff --vault-password-file /root/vp 2>&1) || { echo "the playbook failed, this says nothing about the password"; exit 1; }
+  echo "$out" | grep -qE '^web1 +: ok=1 +changed=1 ' || { echo "the step did not run, this says nothing about the password"; exit 1; }
+  line=$(echo "$out" | grep DB_PASSWORD || echo "(not shown)")
+  [ "$line" = "$want" ] || { echo "expected $want"; exit 1; }
+  echo "$line"
+}
+s1=$(secret '+DB_PASSWORD=not-a-real-one' /opt/ansible-old/bin/ansible-playbook) || { echo "  $s1" >&2; exit 1; }
+s2=$(secret '+DB_PASSWORD=$REDACTED$' ansible-playbook) || { echo "  $s2" >&2; exit 1; }
+s3=$(secret '(not shown)' /opt/ansible-old/bin/ansible-playbook -e show_diff=false) || { echo "  $s3" >&2; exit 1; }
+echo "  ansible-core 2.18.6:              $s1"
+echo "  ansible-core 2.22.1:              $s2"
+echo "  ansible-core 2.18.6, diff: false: $s3"

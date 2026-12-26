@@ -10,8 +10,13 @@ until docker exec "$name" mysql -h127.0.0.1 -uroot shop -e 'SELECT 1' >/dev/null
 row() { printf '%-50s%s\n' "$1" "$2"; }
 # rows that the statement read
 reads() { row "$1" "$(echo "FLUSH STATUS; DO (SELECT COUNT(*) FROM ($2) counted); SELECT FORMAT(SUM(VARIABLE_VALUE), 0) FROM performance_schema.session_status WHERE VARIABLE_NAME IN ('Handler_read_key', 'Handler_read_next', 'Handler_read_rnd', 'Handler_read_rnd_next', 'Handler_read_first', 'Handler_read_prev')" | my)"; }
-# the devices it finds, as a number and a checksum of the sorted ids
-found() { row "$1" "$(echo "SELECT CONCAT(COUNT(*), ' devices, ', COALESCE(MD5(GROUP_CONCAT(id ORDER BY id)), '-')) FROM (SELECT $2) f" | my | cut -c1-24)"; }
+# the devices it finds: the sorted ids must be the same for all queries, and as many as expected
+found() {
+  local ids n; ids=$(echo "SELECT id FROM (SELECT $2) f ORDER BY id" | my); n=$(grep -c . <<<"$ids" || true)
+  [ -n "${same+x}" ] || same=$ids
+  [ "$ids" = "$same" ] && [ "$n" = "$expected" ] || { echo "$1: $n devices instead of $expected, or not the same ones"; echo "$ids" | head -5; exit 1; }
+  row "$1" "$n devices"
+}
 try() { local r; r=$(echo "$2" | my) || true; row "$1" "$(grep -o 'ERROR.*' <<<"$r" | sed 's/ at line [0-9]*//' | cut -c1-72 || true)$(grep -v ERROR <<<"$r" | tr '\t\n' ' ,' | sed 's/,$//' || true)"; }
 my < setup.sql >/dev/null
 pivot="MAX(CASE WHEN code = 'TEMPERATURE' THEN value END) temperature, MAX(CASE WHEN code = 'PRESSURE' THEN value END) pressure, MAX(CASE WHEN code = 'STATUS' THEN value END) status"
@@ -24,6 +29,7 @@ reads 'one row per parameter, view over everything' "SELECT * FROM ($wide) w ORD
 reads 'one row per parameter, find the 20 first' "SELECT device_id, $pivot FROM params WHERE device_id IN (SELECT id FROM (SELECT id FROM devices ORDER BY id LIMIT 20) x) GROUP BY device_id"
 reads 'one column per parameter' 'SELECT id, temperature, pressure, status FROM devices_wide ORDER BY id LIMIT 20'
 for limit in 95 99; do
+  unset same; [ $limit = 95 ] && expected=20 || expected=0
   eav="FROM ($wide) w WHERE temperature + 0 > $limit AND status = 'fault'"
   joined="FROM params s JOIN params t ON t.device_id = s.device_id AND t.code = 'TEMPERATURE' WHERE s.code = 'STATUS' AND s.value = 'fault' AND t.value + 0 > $limit"
   columns="WHERE status = 'fault' AND temperature > $limit"
@@ -32,7 +38,7 @@ for limit in 95 99; do
   found 'one row per parameter, joined, index on value' "s.device_id id $joined"
   found 'one column per parameter, index' "id FROM devices_wide $columns"
   found 'JSON, index on two expressions' "id FROM devices_json $columns"
-  echo '   and the rows read for it'
+  echo '   the same ones all four times; rows read for it'
   reads 'one row per parameter, view over everything' "SELECT * $eav"
   reads 'one row per parameter, joined, index on value' "SELECT s.device_id $joined"
   reads 'one column per parameter, index' "SELECT id FROM devices_wide $columns"
